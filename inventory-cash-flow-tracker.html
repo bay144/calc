@@ -9,7 +9,7 @@
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://www.ledgrcalc.com/inventory-cash-flow-tracker.html" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-<meta name="theme-color" content="#0A0E13" />
+<meta name="theme-color" content="#FAF8F3" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Ledgr" />
@@ -24,7 +24,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
 <script type="application/ld+json">
 {
@@ -103,144 +103,172 @@
 </script>
 </head>
 
-<body class="min-h-screen font-sans text-slate-300 antialiased">
+<body class="min-h-screen font-sans text-body antialiased">
+  <header class="border-b border-line bg-card">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+      <a href="index.html" class="text-xl font-bold text-ink tracking-tight">Ledgr</a>
+      <nav aria-label="Main" class="flex flex-wrap gap-x-4 sm:gap-x-6 gap-y-1 text-sm">
+        <a href="budget.html" class="text-muted hover:text-accent transition-colors">Budget</a>
+        <a href="savings-calculator.html" class="text-muted hover:text-accent transition-colors">Save</a>
+        <a href="debt-snowball-avalanche-calculator.html" class="text-muted hover:text-accent transition-colors">Debt</a>
+        <a href="cash-stuffing-guide.html" class="text-muted hover:text-accent transition-colors">Cash stuffing</a>
+        <a href="about.html" class="text-muted hover:text-accent transition-colors">About</a>
+      </nav>
+    </div>
+  </header>
 
   <div class="max-w-4xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
 
-    <header class="flex items-center justify-between mb-10 sm:mb-14">
-      <a href="index.html" class="flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
-        <span class="font-display italic font-medium text-xl text-slate-100 tracking-tight">Ledgr</span>
-      </a>
-      <a href="index.html" class="text-sm text-slate-400 hover:text-gold-400 transition-colors">← Back to calculator</a>
-    </header>
-
-    <!-- Google AdSense Slot A -->
-    <div class="w-full mb-10 sm:mb-14">
-      <div class="ad-slot" data-ad-slot="inventory-slot-a-header-banner">
-        <span class="ad-label">Advertisement</span>
-      </div>
-    </div>
-
     <div class="max-w-2xl mx-auto text-center mb-8 sm:mb-10">
-      <p class="text-xs font-semibold tracking-widest text-gold-500 uppercase mb-3">Free Tool</p>
-      <h1 class="text-2xl sm:text-3xl font-medium text-slate-100 tracking-tight mb-4">Inventory &amp; Cash Flow Tracker</h1>
-      <p class="text-sm sm:text-base text-slate-400">
+      <p class="text-sm mb-2"><a href="sellers.html" class="text-accent hover:text-accent-dark">For TikTok sellers</a></p>
+      <h1 class="text-2xl sm:text-3xl font-medium text-ink tracking-tight mb-4">Inventory &amp; Cash Flow Tracker</h1>
+      <p class="text-sm sm:text-base text-muted">
         Track stock, sales velocity, and reorder points for every product you sell — see how much cash is tied up in inventory right now, and what needs reordering before you run out.
       </p>
     </div>
 
     <!-- SUMMARY -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-6">
-      <div class="bg-ink-900 border border-ink-700 rounded-xl p-4">
-        <p class="text-xs text-slate-500 mb-1">Cash tied up</p>
-        <p id="summary-cash" class="font-mono font-tnum text-xl sm:text-2xl font-semibold text-gold-300">$0</p>
+      <div class="bg-card border border-line rounded-xl p-4">
+        <p class="text-xs text-muted mb-1">Cash tied up</p>
+        <p id="summary-cash" class="font-mono font-tnum text-xl sm:text-2xl font-semibold text-accent-dark">$0</p>
       </div>
-      <div class="bg-ink-900 border border-ink-700 rounded-xl p-4">
-        <p class="text-xs text-slate-500 mb-1">Units in stock</p>
-        <p id="summary-units" class="font-mono font-tnum text-xl sm:text-2xl font-semibold text-slate-100">0</p>
+      <div class="bg-card border border-line rounded-xl p-4">
+        <p class="text-xs text-muted mb-1">Units in stock</p>
+        <p id="summary-units" class="font-mono font-tnum text-xl sm:text-2xl font-semibold text-ink">0</p>
       </div>
-      <div class="bg-ink-900 border border-ink-700 rounded-xl p-4">
-        <p class="text-xs text-slate-500 mb-1">Needs reorder now</p>
-        <p id="summary-reorder" class="font-mono font-tnum text-xl sm:text-2xl font-semibold text-rose-400">0</p>
+      <div class="bg-card border border-line rounded-xl p-4">
+        <p class="text-xs text-muted mb-1">Needs reorder now</p>
+        <p id="summary-reorder" class="font-mono font-tnum text-xl sm:text-2xl font-semibold text-bad">0</p>
       </div>
-      <div class="bg-ink-900 border border-ink-700 rounded-xl p-4">
-        <p class="text-xs text-slate-500 mb-1">Next reorder cost</p>
-        <p id="summary-next-cost" class="font-mono font-tnum text-xl sm:text-2xl font-semibold text-slate-100">$0</p>
+      <div class="bg-card border border-line rounded-xl p-4">
+        <p class="text-xs text-muted mb-1">Next reorder cost</p>
+        <p id="summary-next-cost" class="font-mono font-tnum text-xl sm:text-2xl font-semibold text-ink">$0</p>
       </div>
     </div>
 
     <!-- TRACKER -->
-    <main class="bg-ink-900 border border-ink-700 rounded-2xl p-6 sm:p-7 mb-10 sm:mb-14">
+    <main class="bg-card border border-line rounded-2xl p-6 sm:p-7 mb-10 sm:mb-14">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <p class="text-xs font-semibold tracking-widest text-gold-500 uppercase">Your Products</p>
+        <p class="text-sm font-semibold text-accent">Your Products</p>
         <div class="flex items-center gap-2">
-          <button id="btn-add-inv" class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-slate-300 bg-ink-800 border border-ink-700 rounded-full hover:border-gold-500/50 hover:text-gold-400 transition-colors">+ Add Product</button>
-          <button id="btn-clear-inv" class="text-xs font-medium text-slate-500 hover:text-rose-400 transition-colors px-2 py-1.5">Clear all</button>
+          <button id="btn-add-inv" class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-body bg-soft border border-line rounded-full hover:border-accent/50 hover:text-accent transition-colors">+ Add Product</button>
+          <button id="btn-clear-inv" class="text-xs font-medium text-muted hover:text-bad transition-colors px-2 py-1.5">Clear all</button>
         </div>
       </div>
 
       <div id="product-list" class="space-y-3"></div>
-      <p id="empty-state" class="text-sm text-slate-500 text-center py-8">No products yet — add one to get started.</p>
+      <p id="empty-state" class="text-sm text-muted text-center py-8">No products yet — add one to get started.</p>
     </main>
 
-    <!-- Google AdSense Slot B -->
-    <div class="w-full max-w-3xl mx-auto mb-10 sm:mb-14">
-      <div class="ad-slot" data-ad-slot="inventory-slot-b-mid-page">
-        <span class="ad-label">Advertisement</span>
-      </div>
-    </div>
-
-    <p class="text-xs text-slate-500 text-center max-w-2xl mx-auto -mt-6 mb-10 sm:mb-14">Saved automatically in this browser only — nothing is sent to a server. Estimates only, not business or tax advice.</p>
+    <p class="text-xs text-muted text-center max-w-2xl mx-auto -mt-6 mb-10 sm:mb-14">Saved automatically in this browser only — nothing is sent to a server. Estimates only, not business or tax advice.</p>
 
     <!-- SEO / educational content -->
     <div class="max-w-2xl mx-auto seo-copy">
-      <h2 class="text-lg sm:text-xl font-semibold text-slate-100 tracking-tight mb-4">Why Cash Tied Up Matters As Much As Profit Margin</h2>
-      <p class="text-slate-300 mb-8">
-        The <a href="tiktok-shop-profit-calculator.html" class="text-gold-400 hover:text-gold-300 underline underline-offset-2">TikTok Shop Profit Calculator</a> answers "is this product worth ordering." This tracker answers the question that comes after: once you're actually running multiple products, how much of your cash is sitting on a shelf as unsold inventory at any given moment? A healthy margin on paper doesn't help if every dollar you have is tied up in stock and none of it is free to reorder your best seller.
+      <h2 class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-4">Why Cash Tied Up Matters As Much As Profit Margin</h2>
+      <p class="text-body mb-8">
+        The <a href="tiktok-shop-profit-calculator.html" class="text-accent hover:text-accent-dark underline underline-offset-2">TikTok Shop Profit Calculator</a> answers "is this product worth ordering." This tracker answers the question that comes after: once you're actually running multiple products, how much of your cash is sitting on a shelf as unsold inventory at any given moment? A healthy margin on paper doesn't help if every dollar you have is tied up in stock and none of it is free to reorder your best seller.
       </p>
 
-      <h2 class="text-lg sm:text-xl font-semibold text-slate-100 tracking-tight mb-4">Reading the Reorder Status</h2>
-      <p class="text-slate-300 mb-8">
-        Each product is flagged <span class="text-emerald-400">Stocked</span> when there's comfortable runway left, <span class="text-gold-300">Reorder Soon</span> once stock will run out around the time a new order would arrive, and <span class="text-rose-400">Reorder Now</span> once it's already past that window — placing an order today would still mean a stockout before it lands. The buffer exists because supplier lead times are estimates, not guarantees.
+      <h2 class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-4">Reading the Reorder Status</h2>
+      <p class="text-body mb-8">
+        Each product is flagged <span class="text-good">Stocked</span> when there's comfortable runway left, <span class="text-warn">Reorder Soon</span> once stock will run out around the time a new order would arrive, and <span class="text-bad">Reorder Now</span> once it's already past that window — placing an order today would still mean a stockout before it lands. The buffer exists because supplier lead times are estimates, not guarantees.
       </p>
 
-      <h2 class="text-lg sm:text-xl font-semibold text-slate-100 tracking-tight mb-6">Estimating Daily Sales Velocity When You're Just Starting Out</h2>
-      <p class="text-slate-300 mb-6">
-        A brand-new product has no sales history to average, so any velocity number at first is a guess — that's fine. Once real orders start coming in, total units sold divided by days live gives a working estimate, and it's worth revisiting weekly since velocity on TikTok Shop can swing hard with a single video taking off. If cash is tight across multiple reorders at once, the <a href="budget.html" class="text-gold-400 hover:text-gold-300 underline underline-offset-2">Zero-Based Budget Planner</a> can help figure out what's actually available to spend.
+      <h2 class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-6">Estimating Daily Sales Velocity When You're Just Starting Out</h2>
+      <p class="text-body mb-6">
+        A brand-new product has no sales history to average, so any velocity number at first is a guess — that's fine. Once real orders start coming in, total units sold divided by days live gives a working estimate, and it's worth revisiting weekly since velocity on TikTok Shop can swing hard with a single video taking off. If cash is tight across multiple reorders at once, the <a href="budget.html" class="text-accent hover:text-accent-dark underline underline-offset-2">Zero-Based Budget Planner</a> can help figure out what's actually available to spend.
       </p>
 
-      <h2 class="text-lg sm:text-xl font-semibold text-slate-100 tracking-tight mb-6">Frequently Asked Questions</h2>
+      <h2 class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-4">Example: two products, one problem</h2>
+      <div class="overflow-x-auto mb-5">
+        <table class="w-full text-sm">
+          <thead><tr class="border-b border-line-strong"><th scope="col" class="py-2 pr-4 font-semibold text-ink text-left"></th><th scope="col" class="py-2 pr-4 font-semibold text-ink text-right">Product A</th><th scope="col" class="py-2 pr-4 font-semibold text-ink text-right">Product B</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">In stock</td><td class="py-2 pr-4 text-body text-right font-tnum">320</td><td class="py-2 pr-4 text-body text-right font-tnum">60</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">Sold per day</td><td class="py-2 pr-4 text-body text-right font-tnum">8</td><td class="py-2 pr-4 text-body text-right font-tnum">5</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">Days left</td><td class="py-2 pr-4 text-body text-right font-tnum">40</td><td class="py-2 pr-4 text-body text-right font-tnum">12</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">Supplier lead time</td><td class="py-2 pr-4 text-body text-right font-tnum">21 days</td><td class="py-2 pr-4 text-body text-right font-tnum">18 days</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">Cash tied up</td><td class="py-2 pr-4 text-body text-right font-tnum">$2,298</td><td class="py-2 pr-4 text-body text-right font-tnum">$266</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">Status</td><td class="py-2 pr-4 text-body text-right font-tnum">Stocked</td><td class="py-2 pr-4 text-body text-right font-tnum">Reorder now</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-body mb-5">Product B is the urgent one, even though it ties up far less cash. It will sell out 6 days before a new order could arrive, which is about 30 missed sales. Reordering 500 units at $4.43 costs $2,215, so that cash needs to be free today. Product A can wait about 19 days.</p>
+
+      <h2 class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-6">Frequently Asked Questions</h2>
 
       <div class="mb-6">
-        <h3 class="text-slate-100 font-medium mb-2">What counts as "cash tied up" in inventory?</h3>
-        <p class="text-slate-300">It's the landed cost of everything currently sitting in stock — units on hand multiplied by what each unit actually cost you (product plus shipping, duty, and prep). That money is spent and locked into physical goods until it sells; it isn't available for a new order, an ad budget, or anything else until it converts back to cash.</p>
+        <h3 class="text-ink font-medium mb-2">What counts as "cash tied up" in inventory?</h3>
+        <p class="text-body">It's the landed cost of everything currently sitting in stock — units on hand multiplied by what each unit actually cost you (product plus shipping, duty, and prep). That money is spent and locked into physical goods until it sells; it isn't available for a new order, an ad budget, or anything else until it converts back to cash.</p>
       </div>
       <div class="mb-6">
-        <h3 class="text-slate-100 font-medium mb-2">How is "days of stock left" calculated?</h3>
-        <p class="text-slate-300">Units currently on hand divided by your average daily sales velocity. It's only as accurate as that velocity number, so it's worth updating it periodically as actual sales data comes in rather than setting it once and forgetting it.</p>
+        <h3 class="text-ink font-medium mb-2">How is "days of stock left" calculated?</h3>
+        <p class="text-body">Units currently on hand divided by your average daily sales velocity. It's only as accurate as that velocity number, so it's worth updating it periodically as actual sales data comes in rather than setting it once and forgetting it.</p>
       </div>
       <div class="mb-6">
-        <h3 class="text-slate-100 font-medium mb-2">What's a safe lead time buffer before reordering?</h3>
-        <p class="text-slate-300">At minimum, place a reorder while you still have at least as many days of stock left as your supplier's lead time — otherwise you'll sell out before the new order arrives. Many sellers add a buffer on top of that (this tracker flags "Reorder Soon" at 1.5x lead time) to absorb shipping delays or a sales spike.</p>
+        <h3 class="text-ink font-medium mb-2">What's a safe lead time buffer before reordering?</h3>
+        <p class="text-body">At minimum, place a reorder while you still have at least as many days of stock left as your supplier's lead time — otherwise you'll sell out before the new order arrives. Many sellers add a buffer on top of that (this tracker flags "Reorder Soon" at 1.5x lead time) to absorb shipping delays or a sales spike.</p>
       </div>
       <div class="mb-6">
-        <h3 class="text-slate-100 font-medium mb-2">Does this tracker save my data?</h3>
-        <p class="text-slate-300">Yes — everything you enter is saved automatically in this browser's local storage, so it's still there next time you visit from the same device and browser. Nothing is sent anywhere or stored on a server; clearing your browser data will also clear this tracker.</p>
+        <h3 class="text-ink font-medium mb-2">Does this tracker save my data?</h3>
+        <p class="text-body">Yes — everything you enter is saved automatically in this browser's local storage, so it's still there next time you visit from the same device and browser. Nothing is sent anywhere or stored on a server; clearing your browser data will also clear this tracker.</p>
       </div>
       <div class="mb-10">
-        <h3 class="text-slate-100 font-medium mb-2">What if I don't know my daily sales velocity yet?</h3>
-        <p class="text-slate-300">Leave it at zero until you have a few days of real sales to average — the tracker will flag the product as "No sales data" instead of guessing. Once you have even a week of numbers, total units sold divided by days is a reasonable starting estimate.</p>
+        <h3 class="text-ink font-medium mb-2">What if I don't know my daily sales velocity yet?</h3>
+        <p class="text-body">Leave it at zero until you have a few days of real sales to average — the tracker will flag the product as "No sales data" instead of guessing. Once you have even a week of numbers, total units sold divided by days is a reasonable starting estimate.</p>
       </div>
     </div>
 
-    <!-- Google AdSense Slot C -->
-    <div class="w-full max-w-3xl mx-auto mt-4 mb-10 sm:mb-14">
-      <div class="ad-slot" data-ad-slot="inventory-slot-c-page-bottom">
-        <span class="ad-label">Advertisement</span>
-      </div>
-    </div>
-
-    <footer class="text-center mt-10">
-      <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
-        <a href="index.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Calculator</a>
-        <a href="budget.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Budget Planner</a>
-        <a href="tiktok-shop-profit-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">TikTok Shop Profit Calculator</a>
-        <a href="sinking-fund-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Sinking Fund Calculator</a>
-        <a href="emergency-fund-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Emergency Fund Calculator</a>
-        <a href="debt-snowball-avalanche-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Debt Payoff Calculator</a>
-        <a href="sneaky-expense-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Sneaky Expense Calculator</a>
-        <a href="cash-stuffing-guide.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Cash Stuffing Guide</a>
-        <a href="about.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">About</a>
-        <a href="privacy-policy.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Privacy Policy</a>
-        <a href="budgeting-glossary.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Glossary</a>
-        <a href="savings-challenge-tracker.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Savings Challenge Tracker</a>
-        <a href="rent-vs-buy-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Rent vs. Buy Calculator</a>
-      </div>
-      <p class="text-xs text-slate-600">© 2026 Ledgr. All calculations are estimates for educational purposes only.</p>
-    </footer>
-
+    <a href="tiktok-shop-profit-calculator.html" class="block max-w-3xl mx-auto mt-10 mb-4 rounded-2xl border border-line bg-card p-6 hover:border-accent transition-colors">
+      <span class="block text-sm text-muted mb-1">Next step</span>
+      <span class="block text-lg font-semibold text-accent">Check profit on your next product &rarr;</span>
+      <span class="block text-sm text-body mt-1">Work out fees and costs before you order.</span>
+    </a>
   </div>
+
+  <footer class="border-t border-line bg-card mt-8">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-10">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 mb-8">
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Budget and debt</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="budget.html" class="text-muted hover:text-accent transition-colors">Budget planner</a></li>
+            <li><a href="sneaky-expense-calculator.html" class="text-muted hover:text-accent transition-colors">Sneaky expenses</a></li>
+            <li><a href="debt-snowball-avalanche-calculator.html" class="text-muted hover:text-accent transition-colors">Debt payoff</a></li>
+            <li><a href="rent-vs-buy-calculator.html" class="text-muted hover:text-accent transition-colors">Rent vs. buy</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Save</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="savings-calculator.html" class="text-muted hover:text-accent transition-colors">Savings goal</a></li>
+            <li><a href="sinking-fund-calculator.html" class="text-muted hover:text-accent transition-colors">Sinking funds</a></li>
+            <li><a href="emergency-fund-calculator.html" class="text-muted hover:text-accent transition-colors">Emergency fund</a></li>
+            <li><a href="savings-challenge-tracker.html" class="text-muted hover:text-accent transition-colors">Savings challenges</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Cash stuffing</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="cash-stuffing-guide.html" class="text-muted hover:text-accent transition-colors">Beginner guide</a></li>
+            <li><a href="cash-stuffing-binder-planner.html" class="text-muted hover:text-accent transition-colors">Binder planner</a></li>
+            <li><a href="binder-label-studio.html" class="text-muted hover:text-accent transition-colors">Label maker</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Ledgr</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="about.html" class="text-muted hover:text-accent transition-colors">About</a></li>
+            <li><a href="budgeting-glossary.html" class="text-muted hover:text-accent transition-colors">Glossary</a></li>
+            <li><a href="sellers.html" class="text-muted hover:text-accent transition-colors">For TikTok sellers</a></li>
+            <li><a href="privacy-policy.html" class="text-muted hover:text-accent transition-colors">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-xs text-muted">© 2026 Ledgr. All calculations are estimates for educational purposes only, not financial advice.</p>
+    </div>
+  </footer>
 
 <script>
 (function () {
@@ -283,55 +311,55 @@
 
   function addRow(data) {
     const row = document.createElement('div');
-    row.className = 'product-row bg-ink-950 border border-ink-800 rounded-xl p-4 sm:p-5';
+    row.className = 'product-row bg-page border border-soft rounded-xl p-4 sm:p-5';
     row.innerHTML = `
       <div class="flex items-center justify-between gap-2 mb-3">
-        <input type="text" class="inv-name bg-transparent text-slate-100 font-medium text-base outline-none border-b border-transparent focus:border-gold-500/40 w-full" value="${data.name}" placeholder="Product name" />
+        <input type="text" class="inv-name bg-transparent text-ink font-medium text-base outline-none border-b border-transparent focus:border-accent/40 w-full" value="${data.name}" placeholder="Product name" />
         <span class="inv-status shrink-0 text-xs font-medium px-2.5 py-1 rounded-full whitespace-nowrap"></span>
-        <button class="remove-inv-btn text-slate-500 hover:text-rose-400 transition-colors shrink-0" aria-label="Remove product">✕</button>
+        <button class="remove-inv-btn text-muted hover:text-bad transition-colors shrink-0" aria-label="Remove product">✕</button>
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-3">
         <div>
-          <label class="block text-xs text-slate-500 mb-1">Stock on hand</label>
+          <label class="block text-xs text-muted mb-1">Stock on hand</label>
           <div class="flex items-center gap-1">
             <input type="number" class="inv-field val-input text-sm" data-key="stock" value="${data.stock}" min="0" step="1" />
-            <span class="text-slate-500 font-mono text-xs">u</span>
+            <span class="text-muted font-mono text-xs">u</span>
           </div>
         </div>
         <div>
-          <label class="block text-xs text-slate-500 mb-1">Unit cost</label>
+          <label class="block text-xs text-muted mb-1">Unit cost</label>
           <div class="flex items-center gap-1">
-            <span class="text-slate-500 font-mono text-xs">$</span>
+            <span class="text-muted font-mono text-xs">$</span>
             <input type="number" class="inv-field val-input text-sm" data-key="unitCost" value="${data.unitCost}" min="0" step="0.05" />
           </div>
         </div>
         <div>
-          <label class="block text-xs text-slate-500 mb-1">Daily sales</label>
+          <label class="block text-xs text-muted mb-1">Daily sales</label>
           <div class="flex items-center gap-1">
             <input type="number" class="inv-field val-input text-sm" data-key="dailySales" value="${data.dailySales}" min="0" step="0.1" />
-            <span class="text-slate-500 font-mono text-xs">u/d</span>
+            <span class="text-muted font-mono text-xs">u/d</span>
           </div>
         </div>
         <div>
-          <label class="block text-xs text-slate-500 mb-1">Lead time</label>
+          <label class="block text-xs text-muted mb-1">Lead time</label>
           <div class="flex items-center gap-1">
             <input type="number" class="inv-field val-input text-sm" data-key="leadTime" value="${data.leadTime}" min="0" step="1" />
-            <span class="text-slate-500 font-mono text-xs">days</span>
+            <span class="text-muted font-mono text-xs">days</span>
           </div>
         </div>
         <div>
-          <label class="block text-xs text-slate-500 mb-1">Reorder qty</label>
+          <label class="block text-xs text-muted mb-1">Reorder qty</label>
           <div class="flex items-center gap-1">
             <input type="number" class="inv-field val-input text-sm" data-key="reorderQty" value="${data.reorderQty}" min="0" step="10" />
-            <span class="text-slate-500 font-mono text-xs">u</span>
+            <span class="text-muted font-mono text-xs">u</span>
           </div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-3 border-t border-ink-800 text-xs">
-        <span class="inv-timing text-slate-400"></span>
-        <span class="inv-cash text-slate-500"></span>
+      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-3 border-t border-soft text-xs">
+        <span class="inv-timing text-muted"></span>
+        <span class="inv-cash text-muted"></span>
       </div>
     `;
 
@@ -369,28 +397,28 @@
       let status, badgeClass, timingClass, timingMsg;
       if (dailySales <= 0) {
         status = 'No sales data';
-        badgeClass = 'bg-ink-800 text-slate-400';
-        timingClass = 'text-slate-500';
+        badgeClass = 'bg-soft text-muted';
+        timingClass = 'text-muted';
         timingMsg = 'Add a daily sales estimate to calculate reorder timing.';
       } else if (daysLeft <= leadTime) {
         status = 'Reorder Now';
-        badgeClass = 'bg-rose-500/15 text-rose-400';
-        timingClass = 'text-rose-400';
+        badgeClass = 'bg-bad/15 text-bad';
+        timingClass = 'text-bad';
         timingMsg = `${Math.floor(daysLeft)}d of stock left — order now, lead time is ${fmtWhole(leadTime)}d.`;
         reorderCount++;
         nextReorderCost += reorderQty * unitCost;
       } else if (daysLeft <= leadTime * 1.5) {
         status = 'Reorder Soon';
-        badgeClass = 'bg-gold-500/15 text-gold-300';
-        timingClass = 'text-gold-300';
+        badgeClass = 'bg-warn/15 text-warn';
+        timingClass = 'text-warn';
         const daysUntilOrder = Math.floor(daysLeft - leadTime);
         const orderByDate = new Date(Date.now() + daysUntilOrder * 86400000);
         const dateStr = orderByDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
         timingMsg = `${Math.floor(daysLeft)}d of stock left — reorder by ~${dateStr}.`;
       } else {
         status = 'Stocked';
-        badgeClass = 'bg-emerald-500/15 text-emerald-400';
-        timingClass = 'text-slate-400';
+        badgeClass = 'bg-good/15 text-good';
+        timingClass = 'text-muted';
         timingMsg = `${Math.floor(daysLeft)}d of stock left.`;
       }
 

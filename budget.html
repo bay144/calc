@@ -18,7 +18,7 @@
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://www.ledgrcalc.com/budget.html" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-<meta name="theme-color" content="#0A0E13" />
+<meta name="theme-color" content="#FAF8F3" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Ledgr" />
@@ -82,7 +82,7 @@
       "name": "Do I need to budget every paycheck the same?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Category amounts aren't carried over automatically when you switch pay frequency or move to a new paycheck — you re-enter what's appropriate for that specific paycheck. Bills due that pay period should be fully covered before discretionary categories get funded."
+        "text": "No. The planner remembers your last budget, but it doesn't split amounts for you when you switch pay frequency, so change each category to fit that specific paycheck. Bills due that pay period should be fully covered before discretionary categories get funded."
       }
     }
   ]
@@ -91,7 +91,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
 <link rel="stylesheet" href="dist/output.css" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9444853609964104" crossorigin="anonymous"></script>
@@ -104,7 +104,7 @@
       color: #000000 !important; 
     }
     
-    header, footer, .ad-slot, .ad-label, .seo-copy, .remove-btn, #btn-add-category, #btn-print, p.text-slate-400, .no-print { 
+    header, footer, .ad-slot, .ad-label, .seo-copy, .remove-btn, #btn-add-category, #btn-print, p.text-muted, .no-print { 
       display: none !important; 
     }
     
@@ -122,9 +122,9 @@
       background: #ffffff !important;
     }
  
-    .text-slate-200, .text-slate-300, .text-slate-400, .text-slate-500, 
-    .text-gold-300, .text-gold-400, .text-gold-500, 
-    .text-emerald-400, .text-rose-400 {
+    .text-ink, .text-body, .text-muted, .text-muted, 
+    .text-accent-dark, .text-accent, .text-accent, 
+    .text-good, .text-bad {
       color: #000000 !important;
     }
  
@@ -143,30 +143,28 @@
 </style>
 </head>
  
-<body class="min-h-screen font-sans text-slate-300 antialiased">
+<body class="min-h-screen font-sans text-body antialiased">
+  <header class="border-b border-line bg-card">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+      <a href="index.html" class="text-xl font-bold text-ink tracking-tight">Ledgr</a>
+      <nav aria-label="Main" class="flex flex-wrap gap-x-4 sm:gap-x-6 gap-y-1 text-sm">
+        <a href="budget.html" aria-current="page" class="text-accent font-semibold">Budget</a>
+        <a href="savings-calculator.html" class="text-muted hover:text-accent transition-colors">Save</a>
+        <a href="debt-snowball-avalanche-calculator.html" class="text-muted hover:text-accent transition-colors">Debt</a>
+        <a href="cash-stuffing-guide.html" class="text-muted hover:text-accent transition-colors">Cash stuffing</a>
+        <a href="about.html" class="text-muted hover:text-accent transition-colors">About</a>
+      </nav>
+    </div>
+  </header>
  
   <div class="max-w-5xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
  
-    <!-- Header -->
-    <header class="flex items-center justify-between mb-14 sm:mb-16">
-      <a href="index.html" class="flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
-        <span class="font-display italic font-medium text-xl text-slate-100 tracking-tight">Ledgr</span>
-      </a>
-      <a href="index.html" class="text-sm text-slate-400 hover:text-gold-400 transition-colors">← Back to calculator</a>
-    </header>
  
     <div class="text-center mb-10 sm:mb-14">
-      <h1 class="font-display italic font-medium text-2xl sm:text-3xl text-slate-100 tracking-tight mb-3">Zero-Based Budget Planner</h1>
-      <p class="text-sm sm:text-base text-slate-400 max-w-md mx-auto">Give every dollar a specific job. Allocate your total income down to zero.</p>
+      <h1 class="font-semibold text-2xl sm:text-3xl text-ink tracking-tight mb-3">Zero-Based Budget Planner</h1>
+      <p class="text-sm sm:text-base text-muted max-w-md mx-auto">Give every dollar a specific job. Allocate your total income down to zero.</p>
     </div>
  
-    <!-- Google AdSense Slot A -->
-    <div class="w-full max-w-4xl mx-auto mb-10 sm:mb-14">
-      <div class="ad-slot" data-ad-slot="slot-a-header-banner">
-        <span class="ad-label">Advertisement</span>
-      </div>
-    </div>
  
     <!-- Main grid -->
     <main class="grid lg:grid-cols-2 gap-6 lg:gap-8 items-start mb-6">
@@ -175,10 +173,10 @@
       <div class="relative flex flex-col gap-6">
  
         <!-- Income Section -->
-        <section class="mode-panel bg-ink-900 border border-ink-700 rounded-2xl p-6 sm:p-7">
+        <section class="mode-panel bg-card border border-line rounded-2xl p-6 sm:p-7">
           <div class="flex items-center justify-between mb-5">
-            <p class="text-xs font-semibold tracking-widest text-gold-500 uppercase m-0">Funding</p>
-            <select id="pay-frequency" class="bg-ink-800 text-xs text-slate-300 rounded-md border border-ink-700 px-2 py-1.5 outline-none cursor-pointer focus:border-gold-500/50" aria-label="Pay frequency">
+            <p class="text-sm font-semibold text-accent m-0">Funding</p>
+            <select id="pay-frequency" class="bg-soft text-xs text-body rounded-md border border-line px-2 py-1.5 outline-none cursor-pointer focus:border-accent/50" aria-label="Pay frequency">
               <option value="monthly" selected>Monthly</option>
               <option value="weekly">Weekly</option>
               <option value="biweekly">Bi-Weekly</option>
@@ -186,30 +184,30 @@
             </select>
           </div>
           <div class="flex items-center justify-between">
-            <label for="income-num" id="income-label" class="text-sm font-medium text-slate-300">Total Monthly Income</label>
+            <label for="income-num" id="income-label" class="text-sm font-medium text-body">Total Monthly Income</label>
             <div class="flex items-center gap-0.5 w-32">
-              <span class="text-slate-500 font-mono text-sm">$</span>
+              <span class="text-muted font-mono text-sm">$</span>
               <input type="number" id="income-num" class="val-input text-base" value="2800" min="0" step="0.01" aria-label="Total income for the selected pay period" />
             </div>
           </div>
-          <p id="income-equivalent" class="text-xs text-slate-500 mt-2 text-right"></p>
+          <p id="income-equivalent" class="text-xs text-muted mt-2 text-right"></p>
         </section>
  
         <!-- Specific Categories Section -->
-        <section class="mode-panel bg-ink-900 border border-ink-700 rounded-2xl p-6 sm:p-7">
+        <section class="mode-panel bg-card border border-line rounded-2xl p-6 sm:p-7">
           <div class="flex items-center justify-between mb-6">
-            <p class="text-xs font-semibold tracking-widest text-gold-500 uppercase m-0">Allocations</p>
+            <p class="text-sm font-semibold text-accent m-0">Allocations</p>
             <div class="flex gap-2">
-              <button id="btn-print" class="text-xs font-medium text-slate-300 hover:text-white transition-colors px-3 py-1.5 bg-ink-800 rounded-md border border-ink-700 hover:border-slate-500">
+              <button id="btn-print" class="text-xs font-medium text-body hover:text-ink transition-colors px-3 py-1.5 bg-soft rounded-md border border-line hover:border-muted">
                 Export / Print
               </button>
-              <button id="btn-add-category" class="text-xs font-medium text-gold-400 hover:text-gold-300 transition-colors px-3 py-1.5 bg-ink-800 rounded-md border border-ink-700 hover:border-gold-500/50">
+              <button id="btn-add-category" class="text-xs font-medium text-accent hover:text-accent-dark transition-colors px-3 py-1.5 bg-soft rounded-md border border-line hover:border-accent/50">
                 + Add Category
               </button>
             </div>
           </div>
           
-          <div class="flex justify-between text-xs text-slate-500 mb-3 px-8">
+          <div class="flex justify-between text-xs text-muted mb-3 px-8">
             <span>Category Name</span>
             <span>Amount</span>
           </div>
@@ -217,59 +215,60 @@
           <div id="category-list" class="space-y-4">
             <!-- JavaScript will inject category rows here -->
           </div>
+          <p class="text-xs text-muted mt-6 no-print">Saved automatically in this browser only. <button id="btn-start-over" class="text-accent underline underline-offset-2">Start over</button></p>
         </section>
       </div>
  
       <!-- RESULT PANELS -->
       <div class="relative lg:sticky lg:top-8">
-        <section class="mode-panel bg-gradient-to-b from-ink-900 to-ink-950 border border-gold-500/25 rounded-2xl p-7 sm:p-8 shadow-2xl shadow-black/40">
+        <section class="mode-panel bg-card border border-accent/25 rounded-2xl p-7 sm:p-8">
           
           <div class="flex flex-col sm:flex-row items-center gap-6 mb-8">
-            <div id="donut-chart" style="width: 120px; height: 120px; min-width: 120px; min-height: 120px;" class="shrink-0 relative rounded-full flex items-center justify-center transition-all duration-300 shadow-lg shadow-black/50 bg-ink-700"></div>
+            <div id="donut-chart" style="width: 120px; height: 120px; min-width: 120px; min-height: 120px;" class="shrink-0 relative rounded-full flex items-center justify-center transition-all duration-300 bg-line"></div>
             
             <div class="text-center sm:text-left">
-              <p class="text-xs font-semibold tracking-widest text-slate-400 uppercase mb-2">Left to Allocate</p>
+              <p class="text-sm font-semibold text-muted mb-2">Left to Allocate</p>
               <div class="flex items-baseline justify-center sm:justify-start gap-2 mb-1">
-                <span id="result-remaining" class="font-mono font-tnum text-3xl sm:text-4xl font-semibold text-emerald-400">$0</span>
+                <span id="result-remaining" class="font-mono font-tnum text-3xl sm:text-4xl font-semibold text-good">$0</span>
               </div>
-              <p id="result-sub" class="text-sm text-slate-500">Adjust your categories to reach zero.</p>
+              <p id="result-sub" class="text-sm text-muted">Adjust your categories to reach zero.</p>
             </div>
           </div>
  
           <div class="space-y-3">
             <div class="flex justify-between text-sm">
               <div class="flex items-center gap-2">
-                <span class="w-2 h-px bg-ink-600"></span>
-                <span class="text-slate-300">Needs</span>
+                <span class="w-2 h-px bg-line-strong"></span>
+                <span class="text-body">Needs</span>
               </div>
-              <span id="legend-needs" class="font-mono font-tnum text-slate-200">$0</span>
+              <span id="legend-needs" class="font-mono font-tnum text-ink">$0</span>
             </div>
             <div class="flex justify-between text-sm">
               <div class="flex items-center gap-2">
-                <span class="w-2 h-px bg-ink-600"></span>
-                <span class="text-slate-300">Wants</span>
+                <span class="w-2 h-px bg-line-strong"></span>
+                <span class="text-body">Wants</span>
               </div>
-              <span id="legend-wants" class="font-mono font-tnum text-slate-200">$0</span>
+              <span id="legend-wants" class="font-mono font-tnum text-ink">$0</span>
             </div>
             <div class="flex justify-between text-sm">
               <div class="flex items-center gap-2">
-                <span class="w-2 h-px bg-ink-600"></span>
-                <span class="text-slate-300">Savings & Debt</span>
+                <span class="w-2 h-px bg-line-strong"></span>
+                <span class="text-body">Savings & Debt</span>
               </div>
-              <span id="legend-savings" class="font-mono font-tnum text-slate-200">$0</span>
+              <span id="legend-savings" class="font-mono font-tnum text-ink">$0</span>
             </div>
-            <div class="flex justify-between text-sm pt-3 mt-3 border-t border-ink-800">
+            <div class="flex justify-between text-sm pt-3 mt-3 border-t border-soft">
               <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-ink-600" id="dot-remaining"></span>
-                <span class="text-slate-400" id="label-remaining">Unallocated</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-line-strong" id="dot-remaining"></span>
+                <span class="text-muted" id="label-remaining">Unallocated</span>
               </div>
-              <span id="legend-remaining" class="font-mono font-tnum text-slate-400">$0</span>
+              <span id="legend-remaining" class="font-mono font-tnum text-muted">$0</span>
             </div>
           </div>
  
-          <div class="mt-6 pt-5 border-t border-ink-700 flex justify-between text-sm">
-            <span class="text-slate-500">Total Income</span>
-            <span id="legend-income" class="font-mono font-tnum text-slate-300">$4,500</span>
+          <div class="mt-6 pt-5 border-t border-line flex justify-between text-sm">
+            <span class="text-muted">Total Income</span>
+            <span id="legend-income" class="font-mono font-tnum text-body">$4,500</span>
           </div>
         </section>
       </div>
@@ -277,18 +276,18 @@
  
     <!-- TELLER SLIP & AFFILIATE LINKS -->
     <div class="w-full mt-10 sm:mt-14 mb-10 sm:mb-14">
-      <section class="mode-panel bg-ink-900 border border-ink-700 rounded-2xl p-6 sm:p-7">
+      <section class="mode-panel bg-card border border-line rounded-2xl p-6 sm:p-7">
         <div class="flex items-center justify-between mb-6">
           <div>
-            <h2 class="text-lg font-semibold tracking-tight text-slate-100">Cash Stuffing Breakdown</h2>
-            <p class="text-sm text-slate-500 mt-1">The exact bills you need to stuff every envelope. New to this? <a href="cash-stuffing-guide.html" class="text-gold-400 hover:text-gold-300 underline underline-offset-2">Read the full guide →</a> Planning for an annual bill or holiday spending? Try the <a href="sinking-fund-calculator.html" class="text-gold-400 hover:text-gold-300 underline underline-offset-2">Sinking Fund Calculator →</a></p>
+            <h2 class="text-lg font-semibold tracking-tight text-ink">Cash Stuffing Breakdown</h2>
+            <p class="text-sm text-muted mt-1">The exact bills you need to stuff every envelope. New to this? <a href="cash-stuffing-guide.html" class="text-accent hover:text-accent-dark underline underline-offset-2">Read the full guide →</a> Planning for an annual bill or holiday spending? Try the <a href="sinking-fund-calculator.html" class="text-accent hover:text-accent-dark underline underline-offset-2">Sinking Fund Calculator →</a></p>
           </div>
         </div>
         
         <!-- Over-budget warning, shown/hidden by JS -->
-        <div id="overbudget-warning" class="hidden items-center gap-2 rounded-xl border border-rose-400/30 bg-rose-400/10 px-4 py-3 mb-5">
-          <span class="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0"></span>
-          <p id="overbudget-warning-text" class="text-sm text-rose-400"></p>
+        <div id="overbudget-warning" class="hidden items-center gap-2 rounded-xl border border-bad/30 bg-bad/10 px-4 py-3 mb-5">
+          <span class="w-1.5 h-1.5 rounded-full bg-bad shrink-0"></span>
+          <p id="overbudget-warning-text" class="text-sm text-bad"></p>
         </div>
  
         <!-- Denomination Grid using inline native CSS to bypass uncompiled Tailwind classes -->
@@ -297,91 +296,126 @@
         </div>
  
         <!-- Product Recommendations (Hidden in Print Mode) -->
-        <div class="pt-6 border-t border-ink-800 no-print">
-          <p class="text-xs font-semibold tracking-widest text-gold-500 uppercase mb-4">Creator Recommended Tools</p>
+        <div class="pt-6 border-t border-soft no-print">
+          <p class="text-sm font-semibold text-accent mb-4">Creator Recommended Tools</p>
           <div class="gap-4" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
 
-            <a href="https://amzn.to/4gKR8wd" target="_blank" rel="sponsored noopener noreferrer" class="block p-4 rounded-xl border border-ink-700 bg-ink-950 hover:border-gold-500/50 transition-colors group">
-              <span class="block text-sm font-medium text-slate-200 group-hover:text-gold-400 mb-1">Clear A6 Zipper Envelopes &rarr;</span>
-              <span class="block text-xs text-slate-500">The standard for organizing category cash.</span>
+            <a href="https://amzn.to/4gKR8wd" target="_blank" rel="sponsored noopener noreferrer" class="block p-4 rounded-xl border border-line bg-page hover:border-accent/50 transition-colors group">
+              <span class="block text-sm font-medium text-ink group-hover:text-accent mb-1">Clear A6 Zipper Envelopes &rarr;</span>
+              <span class="block text-xs text-muted">The standard for organizing category cash.</span>
             </a>
 
-            <a href="https://amzn.to/4vx5Fzj" target="_blank" rel="sponsored noopener noreferrer" class="block p-4 rounded-xl border border-ink-700 bg-ink-950 hover:border-gold-500/50 transition-colors group">
-              <span class="block text-sm font-medium text-slate-200 group-hover:text-gold-400 mb-1">Aesthetic Budget Binders &rarr;</span>
-              <span class="block text-xs text-slate-500">Keep your system portable and protected.</span>
+            <a href="https://amzn.to/4vx5Fzj" target="_blank" rel="sponsored noopener noreferrer" class="block p-4 rounded-xl border border-line bg-page hover:border-accent/50 transition-colors group">
+              <span class="block text-sm font-medium text-ink group-hover:text-accent mb-1">Aesthetic Budget Binders &rarr;</span>
+              <span class="block text-xs text-muted">Keep your system portable and protected.</span>
             </a>
 
-            <a href="https://amzn.to/4vy0bnV" target="_blank" rel="sponsored noopener noreferrer" class="block p-4 rounded-xl border border-ink-700 bg-ink-950 hover:border-gold-500/50 transition-colors group">
-              <span class="block text-sm font-medium text-slate-200 group-hover:text-gold-400 mb-1">Acrylic Cash Sorting Tray &rarr;</span>
-              <span class="block text-xs text-slate-500">Perfect for organizing straps and loose bills.</span>
+            <a href="https://amzn.to/4vy0bnV" target="_blank" rel="sponsored noopener noreferrer" class="block p-4 rounded-xl border border-line bg-page hover:border-accent/50 transition-colors group">
+              <span class="block text-sm font-medium text-ink group-hover:text-accent mb-1">Acrylic Cash Sorting Tray &rarr;</span>
+              <span class="block text-xs text-muted">Perfect for organizing straps and loose bills.</span>
             </a>
 
           </div>
-          <p class="text-xs text-slate-500 mt-4">As an Amazon Associate I earn from qualifying purchases. Some links above are affiliate links — if you buy through them, we may earn a small commission at no extra cost to you.</p>
+          <p class="text-xs text-muted mt-4">As an Amazon Associate I earn from qualifying purchases. Some links above are affiliate links — if you buy through them, we may earn a small commission at no extra cost to you.</p>
         </div>
       </section>
     </div>
  
-    <!-- Google AdSense Slot B -->
-    <div class="w-full max-w-4xl mx-auto mt-10 sm:mt-14">
-      <div class="ad-slot" data-ad-slot="slot-b-below-calculator">
-        <span class="ad-label">Advertisement</span>
-      </div>
-    </div>
  
     <!-- SEO / educational content -->
     <section class="seo-copy max-w-3xl mx-auto mt-14 sm:mt-20">
-      <h2 class="text-2xl sm:text-3xl font-medium text-slate-100 tracking-tight mb-6">How to Build a Zero-Based Budget</h2>
+      <h2 class="text-2xl sm:text-3xl font-medium text-ink tracking-tight mb-6">How to Build a Zero-Based Budget</h2>
  
-      <p class="text-slate-300 mb-5">
+      <p class="text-body mb-5">
         A precise budget gives every dollar a job before the month begins. Whether you are using digital tracking or a physical allocation system like binders and envelopes, the core math remains the same: your total income minus your specific categories should equal zero.
       </p>
  
-      <p class="text-slate-300 mb-8">
+      <p class="text-body mb-8">
         Leaving money unassigned is usually how it disappears into impulse purchases. By breaking down large categories (like "Living Expenses") into highly specific allocations (like "Groceries," "Dining Out," and "Household Supplies"), you create a rigid boundary that protects your long-term savings goals.
       </p>
 
-      <h2 class="text-2xl sm:text-3xl font-medium text-slate-100 tracking-tight mb-6">Budgeting By Paycheck: Weekly, Bi-Weekly & Semi-Monthly</h2>
+      <h2 class="text-2xl sm:text-3xl font-medium text-ink tracking-tight mb-6">Budgeting By Paycheck: Weekly, Bi-Weekly & Semi-Monthly</h2>
 
-      <p class="text-slate-300 mb-5">
+      <p class="text-body mb-5">
         A monthly budget assumes income lands in one predictable lump sum, but most paychecks don't work that way. Use the pay frequency selector above to switch the planner to match how you're actually paid, then allocate a single paycheck's worth of income at a time instead of guessing at a monthly average.
       </p>
 
-      <p class="text-slate-300 mb-8">
-        Biweekly pay (every 14 days) adds up to 26 paychecks a year — two more than a simple "twice a month" schedule would give you. That means twice a year, biweekly earners get a third paycheck in the same calendar month. <a href="budgeting-glossary.html#semi-monthly-vs-bi-weekly" class="text-gold-400 hover:text-gold-300 underline underline-offset-2">Semi-monthly pay, by contrast</a>, is fixed to two dates a month (like the 1st and 15th) and always lands on 24 paychecks a year. Neither is better — they're just different math, and the planner supports both so your categories match your real pay dates instead of an average that never quite lines up.
+      <p class="text-body mb-8">
+        Biweekly pay (every 14 days) adds up to 26 paychecks a year — two more than a simple "twice a month" schedule would give you. That means twice a year, biweekly earners get a third paycheck in the same calendar month. <a href="budgeting-glossary.html#semi-monthly-vs-bi-weekly" class="text-accent hover:text-accent-dark underline underline-offset-2">Semi-monthly pay, by contrast</a>, is fixed to two dates a month (like the 1st and 15th) and always lands on 24 paychecks a year. Neither is better — they're just different math, and the planner supports both so your categories match your real pay dates instead of an average that never quite lines up.
       </p>
     </section>
  
-    <!-- Google AdSense Slot C -->
-    <div class="w-full max-w-4xl mx-auto mt-14 sm:mt-16">
-      <div class="ad-slot" data-ad-slot="slot-c-page-bottom">
-        <span class="ad-label">Advertisement</span>
-      </div>
-    </div>
  
-    <footer class="text-center mt-10">
-      <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
-        <a href="index.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Calculator</a>
-        <a href="cash-stuffing-guide.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Cash Stuffing Guide</a>
-        <a href="sinking-fund-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Sinking Fund Calculator</a>
-        <a href="emergency-fund-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Emergency Fund Calculator</a>
-        <a href="debt-snowball-avalanche-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Debt Payoff Calculator</a>
-        <a href="about.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">About</a>
-        <a href="tiktok-shop-profit-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">TikTok Shop Profit Calculator</a>
-        <a href="inventory-cash-flow-tracker.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Inventory & Cash Flow Tracker</a>
-        <a href="privacy-policy.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Privacy Policy</a>
-        <a href="sneaky-expense-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Sneaky Expense Calculator</a>
-        <a href="budgeting-glossary.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Glossary</a>
-        <a href="cash-stuffing-binder-planner.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Binder Planner</a>
-        <a href="savings-challenge-tracker.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Savings Challenge Tracker</a>
-        <a href="binder-label-studio.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Label Studio</a>
-        <a href="rent-vs-buy-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Rent vs. Buy Calculator</a>
-        <a href="subscription-tracker.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Subscription Tracker ↗</a>
+    <section class="seo-copy max-w-3xl mx-auto mt-10">
+
+      <h2 class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-4">Example: a $2,800 month that reaches zero</h2>
+      <div class="overflow-x-auto mb-5">
+        <table class="w-full text-sm">
+          <thead><tr class="border-b border-line-strong"><th scope="col" class="py-2 pr-4 font-semibold text-ink text-left">Category</th><th scope="col" class="py-2 pr-4 font-semibold text-ink text-right">Amount</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">Rent</td><td class="py-2 pr-4 text-body text-right font-tnum">$950</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">Groceries</td><td class="py-2 pr-4 text-body text-right font-tnum">$400</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">Utilities</td><td class="py-2 pr-4 text-body text-right font-tnum">$180</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">Gas</td><td class="py-2 pr-4 text-body text-right font-tnum">$150</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">Dining out</td><td class="py-2 pr-4 text-body text-right font-tnum">$120</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">Savings goal</td><td class="py-2 pr-4 text-body text-right font-tnum">$600</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">Debt payment</td><td class="py-2 pr-4 text-body text-right font-tnum">$400</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">Total</td><td class="py-2 pr-4 text-body text-right font-tnum">$2,800</td></tr>
+          </tbody>
+        </table>
       </div>
-      <p class="text-xs text-slate-600">© 2026 Ledgr. All calculations are for educational purposes only.</p>
-    </footer>
- 
+      <p class="text-body mb-5">Now say groceries really cost $460. The planner shows you $60 over budget, so the extra has to come from somewhere. Taking it from dining out leaves $60 there and brings you back to zero. Making that choice before the month starts is the whole point of a zero-based budget.</p>
+
+    </section>
+    <a href="cash-stuffing-guide.html" class="block max-w-3xl mx-auto mt-10 mb-4 rounded-2xl border border-line bg-card p-6 hover:border-accent transition-colors">
+      <span class="block text-sm text-muted mb-1">Next step</span>
+      <span class="block text-lg font-semibold text-accent">Turn your budget into cash envelopes &rarr;</span>
+      <span class="block text-sm text-body mt-1">Use cash for the categories that are easy to overspend.</span>
+    </a>
   </div>
+
+  <footer class="border-t border-line bg-card mt-8">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-10">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 mb-8">
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Budget and debt</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="budget.html" class="text-muted hover:text-accent transition-colors">Budget planner</a></li>
+            <li><a href="sneaky-expense-calculator.html" class="text-muted hover:text-accent transition-colors">Sneaky expenses</a></li>
+            <li><a href="debt-snowball-avalanche-calculator.html" class="text-muted hover:text-accent transition-colors">Debt payoff</a></li>
+            <li><a href="rent-vs-buy-calculator.html" class="text-muted hover:text-accent transition-colors">Rent vs. buy</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Save</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="savings-calculator.html" class="text-muted hover:text-accent transition-colors">Savings goal</a></li>
+            <li><a href="sinking-fund-calculator.html" class="text-muted hover:text-accent transition-colors">Sinking funds</a></li>
+            <li><a href="emergency-fund-calculator.html" class="text-muted hover:text-accent transition-colors">Emergency fund</a></li>
+            <li><a href="savings-challenge-tracker.html" class="text-muted hover:text-accent transition-colors">Savings challenges</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Cash stuffing</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="cash-stuffing-guide.html" class="text-muted hover:text-accent transition-colors">Beginner guide</a></li>
+            <li><a href="cash-stuffing-binder-planner.html" class="text-muted hover:text-accent transition-colors">Binder planner</a></li>
+            <li><a href="binder-label-studio.html" class="text-muted hover:text-accent transition-colors">Label maker</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Ledgr</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="about.html" class="text-muted hover:text-accent transition-colors">About</a></li>
+            <li><a href="budgeting-glossary.html" class="text-muted hover:text-accent transition-colors">Glossary</a></li>
+            <li><a href="sellers.html" class="text-muted hover:text-accent transition-colors">For TikTok sellers</a></li>
+            <li><a href="privacy-policy.html" class="text-muted hover:text-accent transition-colors">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-xs text-muted">© 2026 Ledgr. All calculations are estimates for educational purposes only, not financial advice.</p>
+    </div>
+  </footer>
  
 <script>
 (function () {
@@ -391,6 +425,31 @@
     return '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   };
  
+  const STORAGE_KEY = 'ledgr-budget-v1';
+  let ready = false; // don't save while the page is still filling itself in
+
+  const escapeAttr = (value) => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+  function loadBudget() {
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (data && Array.isArray(data.categories)) return data;
+    } catch (e) { /* nothing saved, or storage unavailable */ }
+    return null;
+  }
+
+  function saveBudget() {
+    if (!ready) return;
+    const categories = [...document.querySelectorAll('.cat-row')].map(row => ({
+      name: row.querySelector('.cat-name').value,
+      group: row.querySelector('.cat-group').value,
+      amount: row.querySelector('.cat-amount').value,
+    }));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ income: incomeInput.value, frequency: payFrequencySelect.value, categories }));
+    } catch (e) { /* storage unavailable: the planner still works, it just won't remember */ }
+  }
+
   const incomeInput = document.getElementById('income-num');
   const categoryList = document.getElementById('category-list');
   const btnAddCategory = document.getElementById('btn-add-category');
@@ -418,9 +477,7 @@
   }
  
   const chartColors = [
-    '#3E9C82', '#D4B267', '#818CF8', '#F472B6', '#60A5FA', 
-    '#FB923C', '#A78BFA', '#34D399', '#FBBF24', '#F87171', 
-    '#38BDF8', '#C084FC'
+    '#2F6B4F', '#D9A441', '#B5583A', '#8FB08A', '#7A5C45', '#E0B79A', '#5F7A3A', '#A23E48', '#C9C08A', '#4F8A74', '#8C6A8A', '#D98A6A'
   ];
  
   function blockLetters(e) {
@@ -459,9 +516,9 @@
       const count = bills[denom];
       if (count > 0) {
         slipContainer.innerHTML += `
-          <div class="teller-box border border-ink-800 rounded-xl p-4 sm:p-5 text-center" style="background: #10151C;">
-            <span class="block text-xs font-semibold tracking-widest text-slate-500 mb-1.5">$${denom} Bills</span>
-            <span class="block font-mono text-2xl text-slate-200">${count}</span>
+          <div class="teller-box border border-soft rounded-xl p-4 sm:p-5 text-center" style="background: #FAF8F3;">
+            <span class="block text-xs font-semibold tracking-widest text-muted mb-1.5">$${denom} Bills</span>
+            <span class="block font-mono text-2xl text-ink">${count}</span>
           </div>
         `;
       }
@@ -501,22 +558,22 @@
  
     const remainingText = document.getElementById('legend-remaining');
     remainingText.textContent = (isOverBudget ? "-" : "") + fmtCurrency(remaining);
-    remainingText.classList.toggle('text-rose-400', isOverBudget);
-    remainingText.classList.toggle('text-slate-400', !isOverBudget);
+    remainingText.classList.toggle('text-bad', isOverBudget);
+    remainingText.classList.toggle('text-muted', !isOverBudget);
  
     const remainingLabel = document.getElementById('label-remaining');
     remainingLabel.textContent = isOverBudget ? 'Over Budget' : 'Unallocated';
-    remainingLabel.classList.toggle('text-rose-400', isOverBudget);
-    remainingLabel.classList.toggle('text-slate-400', !isOverBudget);
+    remainingLabel.classList.toggle('text-bad', isOverBudget);
+    remainingLabel.classList.toggle('text-muted', !isOverBudget);
  
     const remainingDot = document.getElementById('dot-remaining');
-    remainingDot.classList.toggle('bg-rose-400', isOverBudget);
-    remainingDot.classList.toggle('bg-ink-600', !isOverBudget);
+    remainingDot.classList.toggle('bg-bad', isOverBudget);
+    remainingDot.classList.toggle('bg-line-strong', !isOverBudget);
  
     const resultRemaining = document.getElementById('result-remaining');
     resultRemaining.textContent = (isOverBudget ? "-" : "") + fmtCurrency(remaining);
-    resultRemaining.classList.toggle('text-rose-400', isOverBudget);
-    resultRemaining.classList.toggle('text-emerald-400', !isOverBudget);
+    resultRemaining.classList.toggle('text-bad', isOverBudget);
+    resultRemaining.classList.toggle('text-good', !isOverBudget);
  
     const resultSub = document.getElementById('result-sub');
     if (isOverBudget) {
@@ -532,7 +589,7 @@
     const base = Math.max(income, allocated); 
     if (base === 0) {
       pieChart.style.backgroundImage = 'none'; 
-      pieChart.style.backgroundColor = '#212A35';
+      pieChart.style.backgroundColor = '#E3DFD5';
     } else {
       let gradientStops = [];
       let currentPct = 0;
@@ -541,16 +598,17 @@
         gradientStops.push(`${cat.color} ${currentPct}% ${currentPct + slicePct}%`);
         currentPct += slicePct;
       });
-      const remColor = remaining < 0 ? '#F43F5E' : '#2B3542'; 
+      const remColor = remaining < 0 ? '#B3402E' : '#D3CDBF'; 
       if (currentPct < 100) gradientStops.push(`${remColor} ${currentPct}% 100%`);
       pieChart.style.backgroundImage = `conic-gradient(${gradientStops.join(', ')})`;
     }
     pieChart.classList.toggle('ring-2', isOverBudget);
-    pieChart.classList.toggle('ring-rose-400', isOverBudget);
+    pieChart.classList.toggle('ring-bad', isOverBudget);
     pieChart.classList.toggle('ring-offset-2', isOverBudget);
-    pieChart.classList.toggle('ring-offset-ink-900', isOverBudget);
+    pieChart.classList.toggle('ring-offset-card', isOverBudget);
  
     updateTellerSlip(validCategories.map(cat => cat.amount), isOverBudget, remaining);
+    saveBudget();
   }
  
   function addCategoryRow(name = '', group = 'needs', amount = '') {
@@ -558,20 +616,20 @@
     row.className = 'flex items-center gap-2 sm:gap-3 cat-row';
     row.innerHTML = `
       <div class="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
-        <button class="remove-btn text-ink-600 hover:text-rose-400 transition-colors p-1 shrink-0" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
-        <div class="w-2 h-2 rounded-full shrink-0 cat-color-dot bg-ink-700"></div>
-        <div class="flex-1 flex gap-2 border-b border-ink-700 focus-within:border-gold-500 pb-1 min-w-0">
-          <input type="text" class="cat-name w-1/2 sm:w-3/5 bg-transparent text-sm text-slate-200 outline-none" placeholder="Name" value="${name}" />
-          <select class="cat-group w-1/2 sm:w-2/5 bg-transparent text-xs sm:text-sm text-slate-400 outline-none cursor-pointer" tabindex="-1">
+        <button class="remove-btn text-line-strong hover:text-bad transition-colors p-1 shrink-0" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+        <div class="w-2 h-2 rounded-full shrink-0 cat-color-dot bg-line"></div>
+        <div class="flex-1 flex gap-2 border-b border-line focus-within:border-accent pb-1 min-w-0">
+          <input type="text" class="cat-name w-3/5 bg-transparent text-sm text-ink outline-none" placeholder="Name" value="${escapeAttr(name)}" />
+          <select class="cat-group w-2/5 bg-transparent text-xs sm:text-sm text-muted outline-none cursor-pointer" tabindex="-1">
             <option value="needs" ${group === 'needs' ? 'selected' : ''}>Need</option>
             <option value="wants" ${group === 'wants' ? 'selected' : ''}>Want</option>
             <option value="savings" ${group === 'savings' ? 'selected' : ''}>Save/Debt</option>
           </select>
         </div>
       </div>
-      <div class="flex items-center gap-0.5 w-24 justify-end border-b border-ink-700 focus-within:border-gold-500 pb-1 shrink-0">
-        <span class="text-slate-500 font-mono text-sm">$</span>
-        <input type="number" class="cat-amount val-input text-sm w-full" value="${amount}" min="0" step="0.01" placeholder="0" />
+      <div class="flex items-center gap-0.5 w-24 justify-end border-b border-line focus-within:border-accent pb-1 shrink-0">
+        <span class="text-muted font-mono text-sm">$</span>
+        <input type="number" class="cat-amount val-input text-sm w-full" value="${escapeAttr(amount)}" min="0" step="0.01" placeholder="0" />
       </div>
     `;
  
@@ -595,19 +653,38 @@
   }
  
   incomeInput.addEventListener('input', () => { calculateBudget(); updateIncomeFraming(); });
-  payFrequencySelect.addEventListener('change', updateIncomeFraming);
+  payFrequencySelect.addEventListener('change', () => { updateIncomeFraming(); saveBudget(); });
   btnAddCategory.addEventListener('click', () => addCategoryRow('', 'needs', ''));
   btnPrint.addEventListener('click', () => window.print());
 
   // Initialize
   updateIncomeFraming();
-  [
-    { name: "Rent / Mortgage", group: "needs", amount: 300 },
-    { name: "Groceries", group: "needs", amount: 70 },
-    { name: "Dining Out", group: "wants", amount: 50 },
-    { name: "Savings Goal", group: "savings", amount: 2000 },
-    { name: "Debt Pay", group: "needs", amount: 500 }
-  ].forEach(cat => addCategoryRow(cat.name, cat.group, cat.amount));
+  const SAMPLE = [
+    { name: "Rent", group: "needs", amount: 950 },
+    { name: "Groceries", group: "needs", amount: 400 },
+    { name: "Utilities", group: "needs", amount: 180 },
+    { name: "Gas", group: "needs", amount: 150 },
+    { name: "Dining Out", group: "wants", amount: 120 },
+    { name: "Savings Goal", group: "savings", amount: 600 },
+    { name: "Debt Pay", group: "savings", amount: 400 }
+  ];
+
+  const saved = loadBudget();
+  if (saved) {
+    incomeInput.value = saved.income;
+    if (payFrequencies[saved.frequency]) payFrequencySelect.value = saved.frequency;
+  }
+  (saved ? saved.categories : SAMPLE).forEach(cat => addCategoryRow(cat.name, cat.group, cat.amount));
+  if (saved && saved.categories.length === 0) calculateBudget();
+  updateIncomeFraming();
+  ready = true;
+
+  document.getElementById('btn-start-over').addEventListener('click', () => {
+    if (!confirm('Clear your saved budget and go back to the example?')) return;
+    ready = false;
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* storage unavailable */ }
+    window.location.reload();
+  });
 })();
 </script>
 </body>

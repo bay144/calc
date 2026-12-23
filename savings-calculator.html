@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LW9NNXTGK7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-LW9NNXTGK7');
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="google-site-verification" content="zlZDkaL7xllJMbF5pT5XYuc5QPNmrZuw60bYfVO2em8" />
+
+<title>Savings Goal Calculator: How Much to Save Each Month | Ledgr</title>
+<meta name="description" content="Enter a savings goal and a date to see how much to save each month, or see what your savings could grow into with compound interest." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://www.ledgrcalc.com/savings-calculator.html" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ledgr" />
+<meta property="og:title" content="Savings Goal Calculator: How Much to Save Each Month | Ledgr" />
+<meta property="og:description" content="Enter a savings goal and a date to see how much to save each month, or see what your savings could grow into with compound interest." />
+<meta property="og:url" content="https://www.ledgrcalc.com/savings-calculator.html" />
+<meta property="og:image" content="https://www.ledgrcalc.com/og-image.png" /> <!-- TODO: add a real 1200x630 preview image at this path -->
+ 
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Savings Goal Calculator: How Much to Save Each Month | Ledgr" />
+<meta name="twitter:description" content="Enter a savings goal and a date to see how much to save each month, or see what your savings could grow into with compound interest." />
+ 
+<meta name="theme-color" content="#FAF8F3" />
+ 
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+ 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Ledgr Savings Goal Calculator",
+  "url": "https://www.ledgrcalc.com/savings-calculator.html",
+  "description": "Enter a savings goal and a date to see how much to save each month, or see what your savings could grow into with compound interest.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+ 
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9444853609964104"
+     crossorigin="anonymous"></script>
+
+<link rel="stylesheet" href="dist/output.css" />
+</head>
+ 
+<body class="min-h-screen font-sans text-body antialiased">
+  <header class="border-b border-line bg-card">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+      <a href="index.html" class="text-xl font-bold text-ink tracking-tight">Ledgr</a>
+      <nav aria-label="Main" class="flex flex-wrap gap-x-4 sm:gap-x-6 gap-y-1 text-sm">
+        <a href="budget.html" class="text-muted hover:text-accent transition-colors">Budget</a>
+        <a href="savings-calculator.html" aria-current="page" class="text-accent font-semibold">Save</a>
+        <a href="debt-snowball-avalanche-calculator.html" class="text-muted hover:text-accent transition-colors">Debt</a>
+        <a href="cash-stuffing-guide.html" class="text-muted hover:text-accent transition-colors">Cash stuffing</a>
+        <a href="about.html" class="text-muted hover:text-accent transition-colors">About</a>
+      </nav>
+    </div>
+  </header>
+ 
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
+ 
+ 
+ 
+    <div class="max-w-3xl mx-auto text-center mb-10">
+      <h1 class="text-2xl sm:text-3xl font-medium text-ink tracking-tight mb-4">Savings Goal Calculator</h1>
+      <p class="text-muted">Pick a goal and see what to save each month, or start with what you can save and see what it grows into.</p>
+    </div>
+
+    <!-- Tab switcher -->
+    <div class="flex justify-center mb-8 sm:mb-10">
+      <div class="relative inline-flex bg-card border border-line rounded-full p-1 w-full max-w-md">
+        <div id="tab-indicator" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-accent"></div>
+        <button id="tab-target" class="tab-btn flex-1 py-2.5 text-sm sm:text-[15px] font-medium rounded-full text-page" data-mode="target">
+          Reach a goal
+        </button>
+        <button id="tab-growth" class="tab-btn flex-1 py-2.5 text-sm sm:text-[15px] font-medium rounded-full text-muted" data-mode="growth">
+          See growth
+        </button>
+      </div>
+    </div>
+ 
+    <!-- Main grid -->
+    <main class="grid lg:grid-cols-2 gap-6 lg:gap-8 items-start">
+ 
+      <!-- INPUT PANELS -->
+      <div class="relative">
+ 
+        <!-- Savings Target inputs -->
+        <section id="panel-target-inputs" class="mode-panel bg-card border border-line rounded-2xl p-6 sm:p-7" data-hidden="false">
+          <p class="text-sm font-semibold text-accent mb-5">Your Goal</p>
+ 
+          <div class="mb-6">
+            <div class="flex items-center justify-between mb-2">
+              <label for="t-amount-num" class="text-sm font-medium text-body">Target amount</label>
+              <div class="flex items-center gap-0.5 w-32">
+                <span class="text-muted font-mono text-sm">$</span>
+                <input type="number" id="t-amount-num" class="val-input text-base" value="50000" min="1000" max="2000000" step="500" aria-label="Target amount in dollars" />
+              </div>
+            </div>
+            <input type="range" id="t-amount-slider" min="1000" max="500000" step="1000" value="50000" class="slider" aria-hidden="true" />
+          </div>
+ 
+          <div class="mb-6">
+            <div class="flex items-center justify-between mb-2">
+              <label for="t-years-num" class="text-sm font-medium text-body">Time to reach it</label>
+              <div class="flex items-center gap-1 w-32 justify-end">
+                <input type="number" id="t-years-num" class="val-input text-base" value="10" min="1" max="50" step="1" style="width:2.5rem" aria-label="Years to reach target" />
+                <span class="text-muted font-mono text-sm">yrs</span>
+              </div>
+            </div>
+            <input type="range" id="t-years-slider" min="1" max="40" step="1" value="10" class="slider" aria-hidden="true" />
+          </div>
+ 
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="t-rate-num" class="text-sm font-medium text-body">Expected annual return</label>
+              <div class="flex items-center gap-1 w-32 justify-end">
+                <input type="number" id="t-rate-num" class="val-input text-base" value="7" min="0" max="20" step="0.1" style="width:3rem" aria-label="Expected annual return percent" />
+                <span class="text-muted font-mono text-sm">%</span>
+              </div>
+            </div>
+            <input type="range" id="t-rate-slider" min="0" max="15" step="0.1" value="7" class="slider" aria-hidden="true" />
+          </div>
+        </section>
+ 
+        <!-- Growth Projector inputs -->
+        <section id="panel-growth-inputs" class="mode-panel bg-card border border-line rounded-2xl p-6 sm:p-7" data-hidden="true">
+          <p class="text-sm font-semibold text-accent mb-5">Your Plan</p>
+ 
+          <div class="mb-6">
+            <div class="flex items-center justify-between mb-2">
+              <label for="g-initial-num" class="text-sm font-medium text-body">Starting balance</label>
+              <div class="flex items-center gap-0.5 w-32">
+                <span class="text-muted font-mono text-sm">$</span>
+                <input type="number" id="g-initial-num" class="val-input text-base" value="5000" min="0" max="1000000" step="100" aria-label="Starting balance in dollars" />
+              </div>
+            </div>
+            <input type="range" id="g-initial-slider" min="0" max="200000" step="500" value="5000" class="slider" aria-hidden="true" />
+          </div>
+ 
+          <div class="mb-6">
+            <div class="flex items-center justify-between mb-2">
+              <label for="g-monthly-num" class="text-sm font-medium text-body">Monthly contribution</label>
+              <div class="flex items-center gap-0.5 w-32">
+                <span class="text-muted font-mono text-sm">$</span>
+                <input type="number" id="g-monthly-num" class="val-input text-base" value="500" min="0" max="20000" step="25" aria-label="Monthly contribution in dollars" />
+              </div>
+            </div>
+            <input type="range" id="g-monthly-slider" min="0" max="5000" step="25" value="500" class="slider" aria-hidden="true" />
+          </div>
+ 
+          <div class="mb-6">
+            <div class="flex items-center justify-between mb-2">
+              <label for="g-years-num" class="text-sm font-medium text-body">Time horizon</label>
+              <div class="flex items-center gap-1 w-32 justify-end">
+                <input type="number" id="g-years-num" class="val-input text-base" value="20" min="1" max="50" step="1" style="width:2.5rem" aria-label="Years of growth" />
+                <span class="text-muted font-mono text-sm">yrs</span>
+              </div>
+            </div>
+            <input type="range" id="g-years-slider" min="1" max="40" step="1" value="20" class="slider" aria-hidden="true" />
+          </div>
+ 
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="g-rate-num" class="text-sm font-medium text-body">Expected annual return</label>
+              <div class="flex items-center gap-1 w-32 justify-end">
+                <input type="number" id="g-rate-num" class="val-input text-base" value="7" min="0" max="20" step="0.1" style="width:3rem" aria-label="Expected annual return percent" />
+                <span class="text-muted font-mono text-sm">%</span>
+              </div>
+            </div>
+            <input type="range" id="g-rate-slider" min="0" max="15" step="0.1" value="7" class="slider" aria-hidden="true" />
+          </div>
+        </section>
+      </div>
+ 
+      <!-- RESULT PANELS -->
+      <div class="relative lg:sticky lg:top-8">
+ 
+        <!-- Savings Target result -->
+        <section id="panel-target-result" class="mode-panel bg-card border border-accent/25 rounded-2xl p-7 sm:p-8" data-hidden="false">
+          <p class="text-sm font-semibold text-muted mb-3">You need to save</p>
+          <div class="flex items-baseline gap-2 mb-1">
+            <span id="t-result-pmt" class="font-mono font-tnum text-4xl sm:text-5xl font-semibold text-accent-dark">$0</span>
+            <span class="text-muted font-mono text-lg sm:text-xl">/mo</span>
+          </div>
+          <p id="t-result-sub" class="text-sm text-muted mb-7">for 120 months at 7.0% annual return</p>
+ 
+          <div class="mb-3">
+            <div class="w-full h-2.5 rounded-full bg-soft overflow-hidden flex">
+              <div id="t-bar-contrib" class="ledger-seg h-full bg-muted" style="width:50%"></div>
+              <div id="t-bar-interest" class="ledger-seg h-full bg-good" style="width:50%"></div>
+            </div>
+          </div>
+          <div class="flex justify-between text-sm">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-muted"></span>
+              <span class="text-muted">Contributions</span>
+            </div>
+            <span id="t-legend-contrib" class="font-mono font-tnum text-ink">$0</span>
+          </div>
+          <div class="flex justify-between text-sm mt-1.5">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-good"></span>
+              <span class="text-muted">Interest earned</span>
+            </div>
+            <span id="t-legend-interest" class="font-mono font-tnum text-ink">$0</span>
+          </div>
+ 
+          <div class="mt-6 pt-5 border-t border-line flex justify-between text-sm">
+            <span class="text-muted">Goal</span>
+            <span id="t-legend-goal" class="font-mono font-tnum text-body">$50,000</span>
+          </div>
+        </section>
+ 
+        <!-- Growth Projector result -->
+        <section id="panel-growth-result" class="mode-panel bg-card border border-accent/25 rounded-2xl p-7 sm:p-8" data-hidden="true">
+          <p class="text-sm font-semibold text-muted mb-3">Your balance grows to</p>
+          <div class="mb-1">
+            <span id="g-result-fv" class="font-mono font-tnum text-4xl sm:text-5xl font-semibold text-accent-dark">$0</span>
+          </div>
+          <p id="g-result-sub" class="text-sm text-muted mb-7">over 20 years at 7.0% annual return</p>
+ 
+          <div class="mb-3">
+            <div class="w-full h-2.5 rounded-full bg-soft overflow-hidden flex">
+              <div id="g-bar-contrib" class="ledger-seg h-full bg-muted" style="width:50%"></div>
+              <div id="g-bar-growth" class="ledger-seg h-full bg-good" style="width:50%"></div>
+            </div>
+          </div>
+          <div class="flex justify-between text-sm">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-muted"></span>
+              <span class="text-muted">Total saved</span>
+            </div>
+            <span id="g-legend-contrib" class="font-mono font-tnum text-ink">$0</span>
+          </div>
+          <div class="flex justify-between text-sm mt-1.5">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-good"></span>
+              <span class="text-muted">Compound interest earned</span>
+            </div>
+            <span id="g-legend-growth" class="font-mono font-tnum text-ink">$0</span>
+          </div>
+ 
+          <div class="mt-6 pt-5 border-t border-line flex justify-between text-sm">
+            <span class="text-muted">Starting balance</span>
+            <span id="g-legend-initial" class="font-mono font-tnum text-body">$5,000</span>
+          </div>
+        </section>
+      </div>
+    </main>
+ 
+ 
+    <p class="text-xs text-muted text-center max-w-2xl mx-auto mt-6">Estimates assume a constant monthly return compounded over time. For planning purposes only — not financial advice.</p>
+ 
+    <!-- SEO / educational content -->
+    <section class="seo-copy max-w-3xl mx-auto mt-14 sm:mt-20">
+      <h2 class="text-2xl sm:text-3xl font-medium text-ink tracking-tight mb-6">How to Calculate and Reach Your Financial Savings Goals</h2>
+ 
+      <p class="text-body mb-5">
+        Every dollar you save does two jobs: it adds to your balance, and it earns a return that itself starts earning a return. That second effect — interest earning interest — is compounding, and it's the reason a plan started at 25 needs a much smaller monthly contribution than the same goal started at 40. The math doesn't care how the money got there; it only cares how long it's had to compound.
+      </p>
+ 
+      <p class="text-body mb-5">
+        A savings target is really three variables in tension: how much you want, how long you're willing to wait, and the annual return you can reasonably expect along the way. Stretch the timeline and the required monthly contribution drops fast, because more of the goal gets carried by growth instead of by new deposits. Shorten it, and contributions have to do more of the work. The Savings Target calculator above solves for the one number most people actually want answered: the monthly amount that makes the other two true.
+      </p>
+ 
+      <p class="text-body mb-8">
+        It's worth separating what you put in from what your money earns on its own. Total contributions are simply the sum of every deposit, with no growth assumed. Compound growth is everything above that — the return earned on your balance, then the return earned on that return, repeated every month. In the Growth Projector above, the bar breaking down total saved versus interest earned makes this split concrete. Over a long enough timeline, the growth segment can end up larger than everything you personally contributed.
+      </p>
+ 
+      <h3 class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-4">Practical Strategies for Hitting Your Targets</h3>
+ 
+      <ul class="space-y-3 text-body mb-2">
+        <li><span class="text-ink font-medium">Break the timeline into monthly milestones.</span> A ten-year, $50,000 goal is abstract; a fixed amount due on the 1st of every month is not. Milestones turn a distant number into a routine.</li>
+        <li><span class="text-ink font-medium">Automate the transfer.</span> Move the contribution the day you're paid, before it reaches an account where it's easy to spend. Automated transfers remove the monthly decision entirely.</li>
+        <li><span class="text-ink font-medium">Track progress somewhere visual.</span> A tracking sheet, a savings binder with a printed progress bar, or a simple spreadsheet works because it turns an invisible balance into something you check and mark off — the same way any habit tracker works.</li>
+        <li><span class="text-ink font-medium">Revisit the plan annually.</span> A raise, a rate change, or a new expense should trigger a five-minute recheck of the calculator above, not a full re-plan from scratch.</li>
+        <li><span class="text-ink font-medium">Start before it feels comfortable.</span> Because of compounding, the earliest contributions in a timeline carry the most weight — waiting for the "right" moment to start is usually the most expensive decision in the whole plan.</li>
+      </ul>
+    </section>
+
+    
+
+    <section class="seo-copy max-w-3xl mx-auto mt-10">
+
+      <h2 class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-4">Example: saving $50,000</h2>
+      <div class="overflow-x-auto mb-5">
+        <table class="w-full text-sm">
+          <thead><tr class="border-b border-line-strong"><th scope="col" class="py-2 pr-4 font-semibold text-ink text-left">Time</th><th scope="col" class="py-2 pr-4 font-semibold text-ink text-right">Save each month</th><th scope="col" class="py-2 pr-4 font-semibold text-ink text-right">You put in</th><th scope="col" class="py-2 pr-4 font-semibold text-ink text-right">Growth at 7%</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">5 years</td><td class="py-2 pr-4 text-body text-right font-tnum">$698</td><td class="py-2 pr-4 text-body text-right font-tnum">$41,904</td><td class="py-2 pr-4 text-body text-right font-tnum">$8,096</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">10 years</td><td class="py-2 pr-4 text-body text-right font-tnum">$289</td><td class="py-2 pr-4 text-body text-right font-tnum">$34,665</td><td class="py-2 pr-4 text-body text-right font-tnum">$15,335</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">15 years</td><td class="py-2 pr-4 text-body text-right font-tnum">$158</td><td class="py-2 pr-4 text-body text-right font-tnum">$28,395</td><td class="py-2 pr-4 text-body text-right font-tnum">$21,605</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">20 years</td><td class="py-2 pr-4 text-body text-right font-tnum">$96</td><td class="py-2 pr-4 text-body text-right font-tnum">$23,036</td><td class="py-2 pr-4 text-body text-right font-tnum">$26,964</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-body mb-5">Doubling the time from 5 to 10 years cuts the monthly amount from $698 to $289, which is well under half, because growth covers more of the goal. The 7% is an assumption for money invested over many years. For a goal less than about five years away, try the rate your savings account pays instead.</p>
+
+    </section>
+    <a href="budget.html" class="block max-w-3xl mx-auto mt-10 mb-4 rounded-2xl border border-line bg-card p-6 hover:border-accent transition-colors">
+      <span class="block text-sm text-muted mb-1">Next step</span>
+      <span class="block text-lg font-semibold text-accent">Find room for it in your budget &rarr;</span>
+      <span class="block text-sm text-body mt-1">See where the monthly amount can come from.</span>
+    </a>
+  </div>
+
+  <footer class="border-t border-line bg-card mt-8">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-10">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 mb-8">
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Budget and debt</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="budget.html" class="text-muted hover:text-accent transition-colors">Budget planner</a></li>
+            <li><a href="sneaky-expense-calculator.html" class="text-muted hover:text-accent transition-colors">Sneaky expenses</a></li>
+            <li><a href="debt-snowball-avalanche-calculator.html" class="text-muted hover:text-accent transition-colors">Debt payoff</a></li>
+            <li><a href="rent-vs-buy-calculator.html" class="text-muted hover:text-accent transition-colors">Rent vs. buy</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Save</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="savings-calculator.html" class="text-muted hover:text-accent transition-colors">Savings goal</a></li>
+            <li><a href="sinking-fund-calculator.html" class="text-muted hover:text-accent transition-colors">Sinking funds</a></li>
+            <li><a href="emergency-fund-calculator.html" class="text-muted hover:text-accent transition-colors">Emergency fund</a></li>
+            <li><a href="savings-challenge-tracker.html" class="text-muted hover:text-accent transition-colors">Savings challenges</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Cash stuffing</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="cash-stuffing-guide.html" class="text-muted hover:text-accent transition-colors">Beginner guide</a></li>
+            <li><a href="cash-stuffing-binder-planner.html" class="text-muted hover:text-accent transition-colors">Binder planner</a></li>
+            <li><a href="binder-label-studio.html" class="text-muted hover:text-accent transition-colors">Label maker</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Ledgr</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="about.html" class="text-muted hover:text-accent transition-colors">About</a></li>
+            <li><a href="budgeting-glossary.html" class="text-muted hover:text-accent transition-colors">Glossary</a></li>
+            <li><a href="sellers.html" class="text-muted hover:text-accent transition-colors">For TikTok sellers</a></li>
+            <li><a href="privacy-policy.html" class="text-muted hover:text-accent transition-colors">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-xs text-muted">© 2026 Ledgr. All calculations are estimates for educational purposes only, not financial advice.</p>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ 
+  const fmtCurrency = (n, decimals = 0) =>
+    '$' + n.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+ 
+  /* ---------- Slider <-> number linking ---------- */
+  function linkPair(sliderId, numId, onChange) {
+    const slider = document.getElementById(sliderId);
+    const num = document.getElementById(numId);
+ 
+    function setFill() {
+      const min = parseFloat(slider.min), max = parseFloat(slider.max);
+      const pct = ((parseFloat(slider.value) - min) / (max - min)) * 100;
+      slider.style.background =
+        `linear-gradient(to right, var(--accent) 0%, var(--accent) ${pct}%, var(--track) ${pct}%, var(--track) 100%)`;
+    }
+ 
+    slider.addEventListener('input', () => {
+      num.value = slider.value;
+      setFill();
+      onChange();
+    });
+ 
+    num.addEventListener('input', () => {
+      let v = parseFloat(num.value);
+      if (isNaN(v)) return;
+      const sliderMax = parseFloat(slider.max);
+      // allow typing above the slider's visual max (clamped only to the field's own min/max via HTML attrs),
+      // but keep the slider handle pinned at 100% once exceeded.
+      const clampedForSlider = Math.min(Math.max(v, parseFloat(slider.min)), sliderMax);
+      slider.value = clampedForSlider;
+      setFill();
+      onChange();
+    });
+ 
+    setFill();
+    return { slider, num };
+  }
+ 
+  /* ---------- Animated number ---------- */
+  const lastValues = {};
+  function animateNumber(elId, to, decimals = 0) {
+    const el = document.getElementById(elId);
+    const from = lastValues[elId] !== undefined ? lastValues[elId] : 0;
+    lastValues[elId] = to;
+ 
+    if (reduceMotion) {
+      el.textContent = fmtCurrency(to, decimals);
+      return;
+    }
+ 
+    const duration = 500;
+    const start = performance.now();
+ 
+    function frame(now) {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = from + (to - from) * eased;
+      el.textContent = fmtCurrency(val, decimals);
+      if (t < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        el.textContent = fmtCurrency(to, decimals);
+        el.classList.remove('pulse-once');
+        void el.offsetWidth;
+        el.classList.add('pulse-once');
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+ 
+  /* ---------- Math ---------- */
+  function computeTarget(target, years, ratePct) {
+    const n = years * 12;
+    const i = ratePct / 100 / 12;
+    let pmt;
+    if (i === 0) {
+      pmt = target / n;
+    } else {
+      pmt = (target * i) / (Math.pow(1 + i, n) - 1);
+    }
+    const totalContributed = pmt * n;
+    const totalInterest = Math.max(target - totalContributed, 0);
+    return { pmt, totalContributed, totalInterest };
+  }
+ 
+  function computeGrowth(initial, monthly, years, ratePct) {
+    const n = years * 12;
+    const i = ratePct / 100 / 12;
+    let fromInitial, fromContrib;
+    if (i === 0) {
+      fromInitial = initial;
+      fromContrib = monthly * n;
+    } else {
+      fromInitial = initial * Math.pow(1 + i, n);
+      fromContrib = monthly * (Math.pow(1 + i, n) - 1) / i;
+    }
+    const futureValue = fromInitial + fromContrib;
+    const totalContributed = initial + monthly * n;
+    const growth = Math.max(futureValue - totalContributed, 0);
+    return { futureValue, totalContributed, growth };
+  }
+ 
+  /* ---------- Render: Savings Target ---------- */
+  function renderTarget() {
+    const target = parseFloat(document.getElementById('t-amount-num').value) || 0;
+    const years = parseFloat(document.getElementById('t-years-num').value) || 1;
+    const rate = parseFloat(document.getElementById('t-rate-num').value) || 0;
+ 
+    const { pmt, totalContributed, totalInterest } = computeTarget(target, years, rate);
+ 
+    animateNumber('t-result-pmt', pmt, 2);
+    document.getElementById('t-result-sub').textContent =
+      `for ${(years * 12).toLocaleString('en-US')} months at ${rate.toFixed(1)}% annual return`;
+ 
+    const contribPct = target > 0 ? Math.min((totalContributed / target) * 100, 100) : 0;
+    const interestPct = Math.max(100 - contribPct, 0);
+    document.getElementById('t-bar-contrib').style.width = contribPct + '%';
+    document.getElementById('t-bar-interest').style.width = interestPct + '%';
+ 
+    document.getElementById('t-legend-contrib').textContent = fmtCurrency(totalContributed, 0);
+    document.getElementById('t-legend-interest').textContent = fmtCurrency(totalInterest, 0);
+    document.getElementById('t-legend-goal').textContent = fmtCurrency(target, 0);
+  }
+ 
+  /* ---------- Render: Growth Projector ---------- */
+  function renderGrowth() {
+    const initial = parseFloat(document.getElementById('g-initial-num').value) || 0;
+    const monthly = parseFloat(document.getElementById('g-monthly-num').value) || 0;
+    const years = parseFloat(document.getElementById('g-years-num').value) || 1;
+    const rate = parseFloat(document.getElementById('g-rate-num').value) || 0;
+ 
+    const { futureValue, totalContributed, growth } = computeGrowth(initial, monthly, years, rate);
+ 
+    animateNumber('g-result-fv', futureValue, 0);
+    document.getElementById('g-result-sub').textContent =
+      `over ${years} year${years == 1 ? '' : 's'} at ${rate.toFixed(1)}% annual return`;
+ 
+    const contribPct = futureValue > 0 ? Math.min((totalContributed / futureValue) * 100, 100) : 0;
+    const growthPct = Math.max(100 - contribPct, 0);
+    document.getElementById('g-bar-contrib').style.width = contribPct + '%';
+    document.getElementById('g-bar-growth').style.width = growthPct + '%';
+ 
+    document.getElementById('g-legend-contrib').textContent = fmtCurrency(totalContributed, 0);
+    document.getElementById('g-legend-growth').textContent = fmtCurrency(growth, 0);
+    document.getElementById('g-legend-initial').textContent = fmtCurrency(initial, 0);
+  }
+ 
+  /* ---------- Wire up fields ---------- */
+  linkPair('t-amount-slider', 't-amount-num', renderTarget);
+  linkPair('t-years-slider', 't-years-num', renderTarget);
+  linkPair('t-rate-slider', 't-rate-num', renderTarget);
+ 
+  linkPair('g-initial-slider', 'g-initial-num', renderGrowth);
+  linkPair('g-monthly-slider', 'g-monthly-num', renderGrowth);
+  linkPair('g-years-slider', 'g-years-num', renderGrowth);
+  linkPair('g-rate-slider', 'g-rate-num', renderGrowth);
+ 
+  /* ---------- Tabs ---------- */
+  const tabTarget = document.getElementById('tab-target');
+  const tabGrowth = document.getElementById('tab-growth');
+  const indicator = document.getElementById('tab-indicator');
+ 
+  const panels = {
+    target: [document.getElementById('panel-target-inputs'), document.getElementById('panel-target-result')],
+    growth: [document.getElementById('panel-growth-inputs'), document.getElementById('panel-growth-result')],
+  };
+ 
+  function setMode(mode) {
+    const isTarget = mode === 'target';
+    panels.target.forEach(p => p.setAttribute('data-hidden', isTarget ? 'false' : 'true'));
+    panels.growth.forEach(p => p.setAttribute('data-hidden', isTarget ? 'true' : 'false'));
+ 
+    tabTarget.classList.toggle('text-page', isTarget);
+    tabTarget.classList.toggle('text-muted', !isTarget);
+    tabGrowth.classList.toggle('text-page', !isTarget);
+    tabGrowth.classList.toggle('text-muted', isTarget);
+ 
+    indicator.style.transform = isTarget ? 'translateX(0%)' : 'translateX(100%)';
+  }
+ 
+  tabTarget.addEventListener('click', () => setMode('target'));
+  tabGrowth.addEventListener('click', () => setMode('growth'));
+ 
+  /* ---------- Init ---------- */
+  setMode('target');
+  renderTarget();
+  renderGrowth();
+})();
+</script>
+</body>
+</html>

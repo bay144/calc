@@ -9,7 +9,7 @@
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://www.ledgrcalc.com/emergency-fund-calculator.html" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-<meta name="theme-color" content="#0A0E13" />
+<meta name="theme-color" content="#FAF8F3" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Ledgr" />
@@ -24,7 +24,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
 <script type="application/ld+json">
 {
@@ -103,29 +103,25 @@
 </script>
 </head>
 
-<body class="min-h-screen font-sans text-slate-300 antialiased">
+<body class="min-h-screen font-sans text-body antialiased">
+  <header class="border-b border-line bg-card">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+      <a href="index.html" class="text-xl font-bold text-ink tracking-tight">Ledgr</a>
+      <nav aria-label="Main" class="flex flex-wrap gap-x-4 sm:gap-x-6 gap-y-1 text-sm">
+        <a href="budget.html" class="text-muted hover:text-accent transition-colors">Budget</a>
+        <a href="savings-calculator.html" class="text-accent font-semibold">Save</a>
+        <a href="debt-snowball-avalanche-calculator.html" class="text-muted hover:text-accent transition-colors">Debt</a>
+        <a href="cash-stuffing-guide.html" class="text-muted hover:text-accent transition-colors">Cash stuffing</a>
+        <a href="about.html" class="text-muted hover:text-accent transition-colors">About</a>
+      </nav>
+    </div>
+  </header>
 
   <div class="max-w-5xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
 
-    <header class="flex items-center justify-between mb-10 sm:mb-14">
-      <a href="index.html" class="flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
-        <span class="font-display italic font-medium text-xl text-slate-100 tracking-tight">Ledgr</span>
-      </a>
-      <a href="index.html" class="text-sm text-slate-400 hover:text-gold-400 transition-colors">← Back to calculator</a>
-    </header>
-
-    <!-- Google AdSense Slot A -->
-    <div class="w-full mb-10 sm:mb-14">
-      <div class="ad-slot" data-ad-slot="emergency-slot-a-header-banner">
-        <span class="ad-label">Advertisement</span>
-      </div>
-    </div>
-
     <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
-      <p class="text-xs font-semibold tracking-widest text-gold-500 uppercase mb-3">Free Tool</p>
-      <h1 class="text-2xl sm:text-3xl font-medium text-slate-100 tracking-tight mb-4">Emergency Fund Runway Calculator</h1>
-      <p class="text-sm sm:text-base text-slate-400">
+      <h1 class="text-2xl sm:text-3xl font-medium text-ink tracking-tight mb-4">Emergency Fund Runway Calculator</h1>
+      <p class="text-sm sm:text-base text-muted">
         Enter what you spend each month on true essentials, and see exactly what a 3, 6, and 9-month emergency fund looks like in real dollars for your household.
       </p>
     </div>
@@ -134,138 +130,165 @@
     <main class="max-w-3xl mx-auto mb-10 sm:mb-14">
 
       <!-- INPUT PANEL -->
-      <section class="bg-ink-900 border border-ink-700 rounded-2xl p-6 sm:p-7 mb-6">
-        <p class="text-xs font-semibold tracking-widest text-gold-500 uppercase mb-5">Your Monthly Needs</p>
+      <section class="bg-card border border-line rounded-2xl p-6 sm:p-7 mb-6">
+        <p class="text-sm font-semibold text-accent mb-5">Your Monthly Needs</p>
 
         <div class="mb-2">
           <div class="flex items-center justify-between mb-2">
-            <label for="needs-num" class="text-sm font-medium text-slate-300">Essential monthly expenses</label>
+            <label for="needs-num" class="text-sm font-medium text-body">Essential monthly expenses</label>
             <div class="flex items-center gap-0.5 w-32">
-              <span class="text-slate-500 font-mono text-sm">$</span>
+              <span class="text-muted font-mono text-sm">$</span>
               <input type="number" id="needs-num" class="val-input text-base" value="2000" min="0" max="50000" step="50" aria-label="Essential monthly expenses in dollars" />
             </div>
           </div>
           <input type="range" id="needs-slider" min="0" max="10000" step="50" value="2000" class="slider" aria-hidden="true" />
         </div>
-        <p class="text-xs text-slate-500">Rent or mortgage, utilities, groceries, insurance, minimum debt payments — the bills that don't stop if your income does.</p>
+        <p class="text-xs text-muted">Rent or mortgage, utilities, groceries, insurance, minimum debt payments — the bills that don't stop if your income does.</p>
       </section>
 
       <!-- RESULT PANEL -->
       <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-gradient-to-b from-ink-900 to-ink-950 border border-gold-500/25 rounded-2xl p-6 shadow-xl shadow-black/30 text-center">
-          <p class="text-xs font-semibold tracking-widest text-slate-400 uppercase mb-2">3-Month Fund</p>
-          <span id="target-3" class="font-mono font-tnum text-2xl sm:text-3xl font-semibold text-gold-300">$0</span>
+        <div class="bg-card border border-accent/25 rounded-2xl p-6 text-center">
+          <p class="text-sm font-semibold text-muted mb-2">3-Month Fund</p>
+          <span id="target-3" class="font-mono font-tnum text-2xl sm:text-3xl font-semibold text-accent-dark">$0</span>
         </div>
-        <div class="bg-gradient-to-b from-ink-900 to-ink-950 border border-gold-500/25 rounded-2xl p-6 shadow-xl shadow-black/30 text-center">
-          <p class="text-xs font-semibold tracking-widest text-slate-400 uppercase mb-2">6-Month Fund</p>
-          <span id="target-6" class="font-mono font-tnum text-2xl sm:text-3xl font-semibold text-gold-300">$0</span>
+        <div class="bg-card border border-accent/25 rounded-2xl p-6 text-center">
+          <p class="text-sm font-semibold text-muted mb-2">6-Month Fund</p>
+          <span id="target-6" class="font-mono font-tnum text-2xl sm:text-3xl font-semibold text-accent-dark">$0</span>
         </div>
-        <div class="bg-gradient-to-b from-ink-900 to-ink-950 border border-gold-500/25 rounded-2xl p-6 shadow-xl shadow-black/30 text-center">
-          <p class="text-xs font-semibold tracking-widest text-slate-400 uppercase mb-2">9-Month Fund</p>
-          <span id="target-9" class="font-mono font-tnum text-2xl sm:text-3xl font-semibold text-gold-300">$0</span>
+        <div class="bg-card border border-accent/25 rounded-2xl p-6 text-center">
+          <p class="text-sm font-semibold text-muted mb-2">9-Month Fund</p>
+          <span id="target-9" class="font-mono font-tnum text-2xl sm:text-3xl font-semibold text-accent-dark">$0</span>
         </div>
       </section>
 
       <!-- HYSA Callout (placeholder — no affiliate link yet) -->
-      <section class="mt-6 bg-ink-900 border border-ink-700 rounded-2xl p-6 sm:p-7">
-        <p class="text-xs font-semibold tracking-widest text-gold-500 uppercase mb-4">Where To Keep This Money</p>
-        <div class="block p-4 rounded-xl border border-ink-700 bg-ink-950">
-          <span class="block text-sm font-medium text-slate-200 mb-1">A High-Yield Savings Account (HYSA)</span>
-          <span class="block text-xs text-slate-500">Look for an FDIC-insured, high-yield savings account so this money earns meaningfully more interest than a standard checking or savings account, while staying fully liquid for when you actually need it.</span>
+      <section class="mt-6 bg-card border border-line rounded-2xl p-6 sm:p-7">
+        <p class="text-sm font-semibold text-accent mb-4">Where To Keep This Money</p>
+        <div class="block p-4 rounded-xl border border-line bg-page">
+          <span class="block text-sm font-medium text-ink mb-1">A High-Yield Savings Account (HYSA)</span>
+          <span class="block text-xs text-muted">Look for an FDIC-insured, high-yield savings account so this money earns meaningfully more interest than a standard checking or savings account, while staying fully liquid for when you actually need it.</span>
         </div>
       </section>
     </main>
 
-    <!-- Google AdSense Slot B -->
-    <div class="w-full max-w-3xl mx-auto mb-10 sm:mb-14">
-      <div class="ad-slot" data-ad-slot="emergency-slot-b-mid-page">
-        <span class="ad-label">Advertisement</span>
-      </div>
-    </div>
-
     <!-- EDUCATIONAL CONTENT -->
     <div class="max-w-3xl mx-auto seo-copy">
-      <h2 class="text-lg sm:text-xl font-semibold text-slate-100 tracking-tight mb-4">What Is an Emergency Fund?</h2>
-      <p class="text-slate-300 mb-8">
-        An emergency fund is cash set aside specifically to cover what you can't predict — a layoff, a medical bill, an urgent car or home repair. It's the buffer that keeps a genuine emergency from turning into new debt. Unlike a <a href="budgeting-glossary.html#sinking-fund" class="text-gold-400 hover:text-gold-300 underline underline-offset-2">sinking fund</a>, which covers expenses you already know are coming, an emergency fund exists for the expenses you hope you never need it for. This calculator is really answering one question: what's your <a href="budgeting-glossary.html#financial-runway" class="text-gold-400 hover:text-gold-300 underline underline-offset-2">financial runway</a> if your income stopped tomorrow?
+      <h2 class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-4">What Is an Emergency Fund?</h2>
+      <p class="text-body mb-8">
+        An emergency fund is cash set aside specifically to cover what you can't predict — a layoff, a medical bill, an urgent car or home repair. It's the buffer that keeps a genuine emergency from turning into new debt. Unlike a <a href="budgeting-glossary.html#sinking-fund" class="text-accent hover:text-accent-dark underline underline-offset-2">sinking fund</a>, which covers expenses you already know are coming, an emergency fund exists for the expenses you hope you never need it for. This calculator is really answering one question: what's your <a href="budgeting-glossary.html#financial-runway" class="text-accent hover:text-accent-dark underline underline-offset-2">financial runway</a> if your income stopped tomorrow?
       </p>
 
-      <h2 class="text-lg sm:text-xl font-semibold text-slate-100 tracking-tight mb-4">How Many Months Should I Save?</h2>
-      <p class="text-slate-300 mb-8">
+      <h2 class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-4">How Many Months Should I Save?</h2>
+      <p class="text-body mb-8">
         Three months of essential expenses is a common starting target for a stable, dual-income household. Six months is the more typical recommendation overall, and nine months (or more) makes sense for single-income households, variable or commission-based income, or anyone in a role where a new job would take longer than average to find. There's no universally correct number — it's a trade-off between peace of mind and how much cash sits earning a lower return than it might elsewhere.
       </p>
 
-      <h2 class="text-lg sm:text-xl font-semibold text-slate-100 tracking-tight mb-4">Needs, Not Your Whole Budget</h2>
-      <p class="text-slate-300 mb-8">
-        The calculator above is built around essential monthly expenses on purpose — rent, utilities, groceries, insurance, minimum debt payments. Discretionary spending like dining out, subscriptions, and entertainment is usually the first thing to get cut in a real emergency, so it shouldn't inflate the size of the fund you're targeting. If you've already sorted your spending into Needs, Wants, and Savings/Debt categories, your Needs total from the <a href="budget.html" class="text-gold-400 hover:text-gold-300 underline underline-offset-2">Zero-Based Budget Planner</a> drops straight into the field above.
+      <h2 class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-4">Needs, Not Your Whole Budget</h2>
+      <p class="text-body mb-8">
+        The calculator above is built around essential monthly expenses on purpose — rent, utilities, groceries, insurance, minimum debt payments. Discretionary spending like dining out, subscriptions, and entertainment is usually the first thing to get cut in a real emergency, so it shouldn't inflate the size of the fund you're targeting. If you've already sorted your spending into Needs, Wants, and Savings/Debt categories, your Needs total from the <a href="budget.html" class="text-accent hover:text-accent-dark underline underline-offset-2">Zero-Based Budget Planner</a> drops straight into the field above.
       </p>
 
-      <h2 class="text-lg sm:text-xl font-semibold text-slate-100 tracking-tight mb-4">Where Should I Keep an Emergency Fund?</h2>
-      <p class="text-slate-300 mb-6">
+      <h2 class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-4">Where Should I Keep an Emergency Fund?</h2>
+      <p class="text-body mb-6">
         This money needs to be liquid — accessible within a day or two, without penalty — while still earning something. That combination points to a high-yield savings account (HYSA) at an FDIC-insured bank, kept separate from your everyday checking account so it's harder to dip into for non-emergencies.
       </p>
 
-      <div class="bg-ink-900 border border-gold-500/25 rounded-2xl p-6 sm:p-7 mb-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="bg-card border border-accent/25 rounded-2xl p-6 sm:p-7 mb-10 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
-          <p class="text-slate-100 font-medium mb-1">Already funded your emergency fund?</p>
-          <p class="text-sm text-slate-400">Use the Sinking Fund Calculator for the expenses you can already see coming, like an annual bill or the holidays.</p>
+          <p class="text-ink font-medium mb-1">Already funded your emergency fund?</p>
+          <p class="text-sm text-muted">Use the Sinking Fund Calculator for the expenses you can already see coming, like an annual bill or the holidays.</p>
         </div>
-        <a href="sinking-fund-calculator.html" class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-ink-950 bg-gold-400 rounded-full hover:bg-gold-300 transition-colors shrink-0 whitespace-nowrap">Open the Calculator</a>
+        <a href="sinking-fund-calculator.html" class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-page bg-accent rounded-full hover:bg-accent-dark transition-colors shrink-0 whitespace-nowrap">Open the Calculator</a>
       </div>
 
-      <h2 class="text-lg sm:text-xl font-semibold text-slate-100 tracking-tight mb-6">Frequently Asked Questions</h2>
+      <h2 class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-4">Example: $2,000 of essential bills</h2>
+      <p class="text-body mb-5">If rent, food, utilities, insurance and minimum debt payments add up to $2,000 a month, here is how long each target takes.</p>
+      <div class="overflow-x-auto mb-5">
+        <table class="w-full text-sm">
+          <thead><tr class="border-b border-line-strong"><th scope="col" class="py-2 pr-4 font-semibold text-ink text-left">Target</th><th scope="col" class="py-2 pr-4 font-semibold text-ink text-right">Amount</th><th scope="col" class="py-2 pr-4 font-semibold text-ink text-right">Saving $150 a month</th><th scope="col" class="py-2 pr-4 font-semibold text-ink text-right">Saving $300 a month</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">1 month</td><td class="py-2 pr-4 text-body text-right font-tnum">$2,000</td><td class="py-2 pr-4 text-body text-right font-tnum">14 months</td><td class="py-2 pr-4 text-body text-right font-tnum">7 months</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">3 months</td><td class="py-2 pr-4 text-body text-right font-tnum">$6,000</td><td class="py-2 pr-4 text-body text-right font-tnum">40 months</td><td class="py-2 pr-4 text-body text-right font-tnum">20 months</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">6 months</td><td class="py-2 pr-4 text-body text-right font-tnum">$12,000</td><td class="py-2 pr-4 text-body text-right font-tnum">80 months</td><td class="py-2 pr-4 text-body text-right font-tnum">40 months</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-body mb-5">Three months can feel far away, so aim for one month first. That alone covers many car repairs or a short gap between jobs.</p>
+
+      <h2 class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-6">Frequently Asked Questions</h2>
 
       <div class="mb-6">
-        <h3 class="text-slate-100 font-medium mb-2">How much should I have in an emergency fund?</h3>
-        <p class="text-slate-300">Most guidance lands between 3 and 6 months of essential expenses — rent or mortgage, utilities, groceries, insurance, minimum debt payments. Households with a single income, variable income, or higher job-loss risk often aim closer to 9 months instead.</p>
+        <h3 class="text-ink font-medium mb-2">How much should I have in an emergency fund?</h3>
+        <p class="text-body">Most guidance lands between 3 and 6 months of essential expenses — rent or mortgage, utilities, groceries, insurance, minimum debt payments. Households with a single income, variable income, or higher job-loss risk often aim closer to 9 months instead.</p>
       </div>
       <div class="mb-6">
-        <h3 class="text-slate-100 font-medium mb-2">Should my emergency fund cover my whole budget or just my needs?</h3>
-        <p class="text-slate-300">Just your needs — the bills that don't stop if your income does. Discretionary spending like dining out or subscriptions is usually the first thing that gets cut in a real emergency, so it shouldn't inflate the size of the fund you're targeting.</p>
+        <h3 class="text-ink font-medium mb-2">Should my emergency fund cover my whole budget or just my needs?</h3>
+        <p class="text-body">Just your needs — the bills that don't stop if your income does. Discretionary spending like dining out or subscriptions is usually the first thing that gets cut in a real emergency, so it shouldn't inflate the size of the fund you're targeting.</p>
       </div>
       <div class="mb-6">
-        <h3 class="text-slate-100 font-medium mb-2">Where should I keep my emergency fund?</h3>
-        <p class="text-slate-300">Somewhere liquid and separate from everyday spending — typically a high-yield savings account (HYSA) at an FDIC-insured bank. You want the money accessible within a day or two without penalty, while still earning meaningfully more interest than it would sitting in a checking account.</p>
+        <h3 class="text-ink font-medium mb-2">Where should I keep my emergency fund?</h3>
+        <p class="text-body">Somewhere liquid and separate from everyday spending — typically a high-yield savings account (HYSA) at an FDIC-insured bank. You want the money accessible within a day or two without penalty, while still earning meaningfully more interest than it would sitting in a checking account.</p>
       </div>
       <div class="mb-6">
-        <h3 class="text-slate-100 font-medium mb-2">Should I build my emergency fund before paying off debt?</h3>
-        <p class="text-slate-300">Most plans start with a small starter fund (often one month of needs) before aggressively attacking debt, then return to build the full 3-9 month fund once high-interest debt is cleared. That way an unexpected expense doesn't force you back onto a credit card mid-payoff.</p>
+        <h3 class="text-ink font-medium mb-2">Should I build my emergency fund before paying off debt?</h3>
+        <p class="text-body">Most plans start with a small starter fund (often one month of needs) before aggressively attacking debt, then return to build the full 3-9 month fund once high-interest debt is cleared. That way an unexpected expense doesn't force you back onto a credit card mid-payoff.</p>
       </div>
       <div class="mb-10">
-        <h3 class="text-slate-100 font-medium mb-2">What counts as a real emergency?</h3>
-        <p class="text-slate-300">Job loss, a medical bill, an urgent car or home repair, or another cost that's both unplanned and necessary. A predictable expense you simply forgot to budget for — an annual bill, a holiday season — belongs in a sinking fund, not your emergency reserve.</p>
+        <h3 class="text-ink font-medium mb-2">What counts as a real emergency?</h3>
+        <p class="text-body">Job loss, a medical bill, an urgent car or home repair, or another cost that's both unplanned and necessary. A predictable expense you simply forgot to budget for — an annual bill, a holiday season — belongs in a sinking fund, not your emergency reserve.</p>
       </div>
     </div>
 
-    <!-- Google AdSense Slot C -->
-    <div class="w-full max-w-3xl mx-auto mb-10 sm:mb-14">
-      <div class="ad-slot" data-ad-slot="emergency-slot-c-page-bottom">
-        <span class="ad-label">Advertisement</span>
-      </div>
-    </div>
-
-    <footer class="text-center mt-10">
-      <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
-        <a href="index.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Calculator</a>
-        <a href="budget.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Budget Planner</a>
-        <a href="sinking-fund-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Sinking Fund Calculator</a>
-        <a href="debt-snowball-avalanche-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Debt Payoff Calculator</a>
-        <a href="cash-stuffing-guide.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Cash Stuffing Guide</a>
-        <a href="about.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">About</a>
-        <a href="tiktok-shop-profit-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">TikTok Shop Profit Calculator</a>
-        <a href="inventory-cash-flow-tracker.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Inventory & Cash Flow Tracker</a>
-        <a href="privacy-policy.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Privacy Policy</a>
-        <a href="sneaky-expense-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Sneaky Expense Calculator</a>
-        <a href="budgeting-glossary.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Glossary</a>
-        <a href="cash-stuffing-binder-planner.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Binder Planner</a>
-        <a href="savings-challenge-tracker.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Savings Challenge Tracker</a>
-        <a href="binder-label-studio.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Label Studio</a>
-        <a href="rent-vs-buy-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Rent vs. Buy Calculator</a>
-      </div>
-      <p class="text-xs text-slate-600">© 2026 Ledgr. All calculations are estimates for educational purposes only.</p>
-    </footer>
-
+    <a href="sinking-fund-calculator.html" class="block max-w-3xl mx-auto mt-10 mb-4 rounded-2xl border border-line bg-card p-6 hover:border-accent transition-colors">
+      <span class="block text-sm text-muted mb-1">Next step</span>
+      <span class="block text-lg font-semibold text-accent">Plan for bills you know are coming &rarr;</span>
+      <span class="block text-sm text-body mt-1">Split holidays and insurance into monthly amounts.</span>
+    </a>
   </div>
+
+  <footer class="border-t border-line bg-card mt-8">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-10">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 mb-8">
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Budget and debt</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="budget.html" class="text-muted hover:text-accent transition-colors">Budget planner</a></li>
+            <li><a href="sneaky-expense-calculator.html" class="text-muted hover:text-accent transition-colors">Sneaky expenses</a></li>
+            <li><a href="debt-snowball-avalanche-calculator.html" class="text-muted hover:text-accent transition-colors">Debt payoff</a></li>
+            <li><a href="rent-vs-buy-calculator.html" class="text-muted hover:text-accent transition-colors">Rent vs. buy</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Save</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="savings-calculator.html" class="text-muted hover:text-accent transition-colors">Savings goal</a></li>
+            <li><a href="sinking-fund-calculator.html" class="text-muted hover:text-accent transition-colors">Sinking funds</a></li>
+            <li><a href="emergency-fund-calculator.html" class="text-muted hover:text-accent transition-colors">Emergency fund</a></li>
+            <li><a href="savings-challenge-tracker.html" class="text-muted hover:text-accent transition-colors">Savings challenges</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Cash stuffing</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="cash-stuffing-guide.html" class="text-muted hover:text-accent transition-colors">Beginner guide</a></li>
+            <li><a href="cash-stuffing-binder-planner.html" class="text-muted hover:text-accent transition-colors">Binder planner</a></li>
+            <li><a href="binder-label-studio.html" class="text-muted hover:text-accent transition-colors">Label maker</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Ledgr</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="about.html" class="text-muted hover:text-accent transition-colors">About</a></li>
+            <li><a href="budgeting-glossary.html" class="text-muted hover:text-accent transition-colors">Glossary</a></li>
+            <li><a href="sellers.html" class="text-muted hover:text-accent transition-colors">For TikTok sellers</a></li>
+            <li><a href="privacy-policy.html" class="text-muted hover:text-accent transition-colors">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-xs text-muted">© 2026 Ledgr. All calculations are estimates for educational purposes only, not financial advice.</p>
+    </div>
+  </footer>
 
 <script>
 (function () {
@@ -282,7 +305,7 @@
       const min = parseFloat(slider.min), max = parseFloat(slider.max);
       const pct = ((parseFloat(slider.value) - min) / (max - min)) * 100;
       slider.style.background =
-        `linear-gradient(to right, var(--gold-400) 0%, var(--gold-400) ${pct}%, var(--ink-700) ${pct}%, var(--ink-700) 100%)`;
+        `linear-gradient(to right, var(--accent) 0%, var(--accent) ${pct}%, var(--track) ${pct}%, var(--track) 100%)`;
     }
 
     slider.addEventListener('input', () => {

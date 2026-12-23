@@ -9,7 +9,7 @@
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://www.ledgrcalc.com/binder-label-studio.html" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-<meta name="theme-color" content="#0A0E13" />
+<meta name="theme-color" content="#FAF8F3" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Ledgr" />
@@ -24,7 +24,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Dancing+Script:wght@600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
 
 <script type="application/ld+json">
 {
@@ -54,7 +54,7 @@
 </script>
 
 <style>
-  .label-font-modern { font-family: 'Inter', sans-serif; }
+  .label-font-modern { font-family: 'Figtree', sans-serif; }
   .label-font-typewriter { font-family: 'IBM Plex Mono', monospace; }
   .label-font-script { font-family: 'Dancing Script', cursive; }
 
@@ -93,8 +93,8 @@
     }
 
     .label-tile span,
-    .text-slate-100, .text-slate-200, .text-slate-300, .text-slate-400, .text-slate-500, .text-slate-600,
-    .text-gold-400, .text-gold-500 {
+    .text-ink, .text-ink, .text-body, .text-muted, .text-muted, .text-muted,
+    .text-accent, .text-accent {
       color: #000000 !important;
     }
 
@@ -106,29 +106,25 @@
 </style>
 </head>
 
-<body class="min-h-screen font-sans text-slate-300 antialiased">
+<body class="min-h-screen font-sans text-body antialiased">
+  <header class="border-b border-line bg-card">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+      <a href="index.html" class="text-xl font-bold text-ink tracking-tight">Ledgr</a>
+      <nav aria-label="Main" class="flex flex-wrap gap-x-4 sm:gap-x-6 gap-y-1 text-sm">
+        <a href="budget.html" class="text-muted hover:text-accent transition-colors">Budget</a>
+        <a href="savings-calculator.html" class="text-muted hover:text-accent transition-colors">Save</a>
+        <a href="debt-snowball-avalanche-calculator.html" class="text-muted hover:text-accent transition-colors">Debt</a>
+        <a href="cash-stuffing-guide.html" class="text-accent font-semibold">Cash stuffing</a>
+        <a href="about.html" class="text-muted hover:text-accent transition-colors">About</a>
+      </nav>
+    </div>
+  </header>
 
   <div class="max-w-3xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
 
-    <header class="flex items-center justify-between mb-10 sm:mb-14">
-      <a href="index.html" class="flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
-        <span class="font-display italic font-medium text-xl text-slate-100 tracking-tight">Ledgr</span>
-      </a>
-      <a href="index.html" class="text-sm text-slate-400 hover:text-gold-400 transition-colors">← Back to calculator</a>
-    </header>
-
-    <!-- Google AdSense Slot A -->
-    <div class="w-full mb-10 sm:mb-14">
-      <div class="ad-slot" data-ad-slot="labelstudio-slot-a-header-banner">
-        <span class="ad-label">Advertisement</span>
-      </div>
-    </div>
-
     <div class="max-w-2xl mx-auto text-center mb-10 sm:mb-14">
-      <p class="text-xs font-semibold tracking-widest text-gold-500 uppercase mb-3">Free Tool</p>
-      <h1 class="text-2xl sm:text-3xl font-medium text-slate-100 tracking-tight mb-4">Binder Label Studio</h1>
-      <p class="text-sm sm:text-base text-slate-400">
+      <h1 class="text-2xl sm:text-3xl font-medium text-ink tracking-tight mb-4">Binder Label Studio</h1>
+      <p class="text-sm sm:text-base text-muted">
         Type your category names, pick a style, and see your labels live — then print a ready-to-cut sheet sized for standard sticker paper.
       </p>
     </div>
@@ -137,10 +133,10 @@
     <main class="mb-10 sm:mb-14">
 
       <div class="studio-controls flex flex-wrap items-center justify-between gap-2 mb-5">
-        <p class="text-xs font-semibold tracking-widest text-gold-500 uppercase">Your Labels</p>
+        <p class="text-sm font-semibold text-accent">Your Labels</p>
         <div class="flex gap-2">
-          <button id="btn-add-label" class="text-xs font-medium text-gold-400 hover:text-gold-300 transition-colors px-3 py-1.5 bg-ink-800 rounded-md border border-ink-700 hover:border-gold-500/50">+ Add Label</button>
-          <button id="btn-print" class="text-xs font-medium text-slate-300 hover:text-white transition-colors px-3 py-1.5 bg-ink-800 rounded-md border border-ink-700 hover:border-slate-500">Print Sheet</button>
+          <button id="btn-add-label" class="text-xs font-medium text-accent hover:text-accent-dark transition-colors px-3 py-1.5 bg-soft rounded-md border border-line hover:border-accent/50">+ Add Label</button>
+          <button id="btn-print" class="text-xs font-medium text-body hover:text-ink transition-colors px-3 py-1.5 bg-soft rounded-md border border-line hover:border-muted">Print Sheet</button>
         </div>
       </div>
 
@@ -148,8 +144,8 @@
         <!-- Populated by JavaScript -->
       </div>
 
-      <div id="label-preview-section" class="bg-ink-900 border border-ink-700 rounded-2xl p-6 sm:p-7">
-        <p class="studio-controls text-xs font-semibold tracking-widest text-slate-400 uppercase mb-4">Live Preview</p>
+      <div id="label-preview-section" class="bg-card border border-line rounded-2xl p-6 sm:p-7">
+        <p class="studio-controls text-sm font-semibold text-muted mb-4">Live Preview</p>
         <div id="label-grid" class="grid gap-3" style="grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));">
           <!-- Populated by JavaScript -->
         </div>
@@ -158,65 +154,98 @@
 
     <!-- Placeholder affiliate callout (no real link yet) -->
     <div class="max-w-2xl mx-auto mb-10 sm:mb-14 no-print">
-      <div class="bg-ink-900 border border-ink-700 rounded-2xl p-6 sm:p-7">
-        <p class="text-xs font-semibold tracking-widest text-gold-500 uppercase mb-4">What You'll Need To Bring It To Life</p>
-        <a href="https://amzn.to/3RDLwtz" target="_blank" rel="sponsored noopener noreferrer" class="block p-4 rounded-xl border border-ink-700 bg-ink-950 hover:border-gold-500/50 transition-colors group">
-          <span class="block text-sm font-medium text-slate-200 group-hover:text-gold-400 mb-1">Printable Sticker Paper &rarr;</span>
-          <span class="block text-xs text-slate-500">Waterproof, printer-friendly sticker sheets sized for a standard home inkjet printer — print your labels above, then cut and stick them straight onto your binder tabs.</span>
+      <div class="bg-card border border-line rounded-2xl p-6 sm:p-7">
+        <p class="text-sm font-semibold text-accent mb-4">What You'll Need To Bring It To Life</p>
+        <a href="https://amzn.to/3RDLwtz" target="_blank" rel="sponsored noopener noreferrer" class="block p-4 rounded-xl border border-line bg-page hover:border-accent/50 transition-colors group">
+          <span class="block text-sm font-medium text-ink group-hover:text-accent mb-1">Printable Sticker Paper &rarr;</span>
+          <span class="block text-xs text-muted">Waterproof, printer-friendly sticker sheets sized for a standard home inkjet printer — print your labels above, then cut and stick them straight onto your binder tabs.</span>
         </a>
-        <p class="text-xs text-slate-500 mt-4">As an Amazon Associate I earn from qualifying purchases. This is an affiliate link — if you buy through it, we may earn a small commission at no extra cost to you.</p>
-      </div>
-    </div>
-
-    <!-- Google AdSense Slot B -->
-    <div class="w-full max-w-3xl mx-auto mb-10 sm:mb-14">
-      <div class="ad-slot" data-ad-slot="labelstudio-slot-b-mid-page">
-        <span class="ad-label">Advertisement</span>
+        <p class="text-xs text-muted mt-4">As an Amazon Associate I earn from qualifying purchases. This is an affiliate link — if you buy through it, we may earn a small commission at no extra cost to you.</p>
       </div>
     </div>
 
     <!-- SEO / educational content -->
     <div class="max-w-2xl mx-auto seo-copy">
-      <h2 class="text-lg sm:text-xl font-semibold text-slate-100 tracking-tight mb-4">Designing Labels That Actually Hold Up</h2>
-      <p class="text-slate-300 mb-8">
-        A binder or envelope label only has one job: be readable at a glance. Keep names short — "Groceries" over "Weekly Grocery Budget Fund" — and pick a style that matches how the rest of your <a href="cash-stuffing-binder-planner.html" class="text-gold-400 hover:text-gold-300 underline underline-offset-2">binder is organized</a>, so categories feel like one cohesive system instead of a pile of mismatched notes.
+      <h2 class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-4">Designing Labels That Actually Hold Up</h2>
+      <p class="text-body mb-8">
+        A binder or envelope label only has one job: be readable at a glance. Keep names short — "Groceries" over "Weekly Grocery Budget Fund" — and pick a style that matches how the rest of your <a href="cash-stuffing-binder-planner.html" class="text-accent hover:text-accent-dark underline underline-offset-2">binder is organized</a>, so categories feel like one cohesive system instead of a pile of mismatched notes.
       </p>
 
-      <h2 class="text-lg sm:text-xl font-semibold text-slate-100 tracking-tight mb-4">Printing Your Sheet</h2>
-      <p class="text-slate-300 mb-6">
+      <h2 class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-4">Printing Your Sheet</h2>
+      <p class="text-body mb-6">
         Hit "Print Sheet" to open your browser's print dialog with a clean, sticker-sheet-friendly layout — choose "Save as PDF" there if you'd rather print later, or send it straight to a printer loaded with sticker or label paper.
       </p>
     </div>
 
-    <!-- Google AdSense Slot C -->
-    <div class="w-full max-w-3xl mx-auto mt-4 mb-10 sm:mb-14">
-      <div class="ad-slot" data-ad-slot="labelstudio-slot-c-page-bottom">
-        <span class="ad-label">Advertisement</span>
-      </div>
-    </div>
+    <section class="seo-copy max-w-3xl mx-auto mt-10">
 
-    <footer class="text-center mt-10">
-      <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
-        <a href="index.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Calculator</a>
-        <a href="budget.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Budget Planner</a>
-        <a href="sinking-fund-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Sinking Fund Calculator</a>
-        <a href="emergency-fund-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Emergency Fund Calculator</a>
-        <a href="debt-snowball-avalanche-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Debt Payoff Calculator</a>
-        <a href="cash-stuffing-guide.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Cash Stuffing Guide</a>
-        <a href="about.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">About</a>
-        <a href="tiktok-shop-profit-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">TikTok Shop Profit Calculator</a>
-        <a href="inventory-cash-flow-tracker.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Inventory & Cash Flow Tracker</a>
-        <a href="privacy-policy.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Privacy Policy</a>
-        <a href="sneaky-expense-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Sneaky Expense Calculator</a>
-        <a href="budgeting-glossary.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Glossary</a>
-        <a href="cash-stuffing-binder-planner.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Binder Planner</a>
-        <a href="savings-challenge-tracker.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Savings Challenge Tracker</a>
-        <a href="rent-vs-buy-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Rent vs. Buy Calculator</a>
+      <h2 class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-4">Label names that work</h2>
+      <div class="overflow-x-auto mb-5">
+        <table class="w-full text-sm">
+          <thead><tr class="border-b border-line-strong"><th scope="col" class="py-2 pr-4 font-semibold text-ink text-left">Hard to read at a glance</th><th scope="col" class="py-2 pr-4 font-semibold text-ink text-right">Better</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">Weekly Grocery Budget Fund</td><td class="py-2 pr-4 text-body text-right font-tnum">Groceries</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">Money for Going Out to Eat</td><td class="py-2 pr-4 text-body text-right font-tnum">Dining Out</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">Annual Car Insurance Premium</td><td class="py-2 pr-4 text-body text-right font-tnum">Car Insurance</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">Holiday Gifts Sinking Fund 2027</td><td class="py-2 pr-4 text-body text-right font-tnum">Christmas</td></tr>
+          </tbody>
+        </table>
       </div>
-      <p class="text-xs text-slate-600">© 2026 Ledgr. All calculations are estimates for educational purposes only.</p>
-    </footer>
+      <p class="text-body mb-5">One or two words is enough. Put the amount on a tracker card inside the envelope, because amounts change and labels shouldn't have to.</p>
+      <h2 class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-4">Get the size right the first time</h2>
+      <p class="text-body mb-5">Labels print 2.5 inches wide and 1 inch tall, three across. Print one test page on plain paper first and hold it against your envelope before using sticker paper. If the labels come out too small, open the print settings and set the scale to 100% instead of "Fit to page".</p>
+      <p class="text-body mb-5">Use the same style for every envelope of one type, such as Modern for bills and Script for fun money, and you can tell them apart before you read a word.</p>
 
+    </section>
+    <a href="savings-challenge-tracker.html" class="block max-w-3xl mx-auto mt-10 mb-4 rounded-2xl border border-line bg-card p-6 hover:border-accent transition-colors">
+      <span class="block text-sm text-muted mb-1">Next step</span>
+      <span class="block text-lg font-semibold text-accent">Try a savings challenge &rarr;</span>
+      <span class="block text-sm text-body mt-1">Fill in envelopes as you save $1,000 or $1,378.</span>
+    </a>
   </div>
+
+  <footer class="border-t border-line bg-card mt-8">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-10">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 mb-8">
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Budget and debt</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="budget.html" class="text-muted hover:text-accent transition-colors">Budget planner</a></li>
+            <li><a href="sneaky-expense-calculator.html" class="text-muted hover:text-accent transition-colors">Sneaky expenses</a></li>
+            <li><a href="debt-snowball-avalanche-calculator.html" class="text-muted hover:text-accent transition-colors">Debt payoff</a></li>
+            <li><a href="rent-vs-buy-calculator.html" class="text-muted hover:text-accent transition-colors">Rent vs. buy</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Save</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="savings-calculator.html" class="text-muted hover:text-accent transition-colors">Savings goal</a></li>
+            <li><a href="sinking-fund-calculator.html" class="text-muted hover:text-accent transition-colors">Sinking funds</a></li>
+            <li><a href="emergency-fund-calculator.html" class="text-muted hover:text-accent transition-colors">Emergency fund</a></li>
+            <li><a href="savings-challenge-tracker.html" class="text-muted hover:text-accent transition-colors">Savings challenges</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Cash stuffing</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="cash-stuffing-guide.html" class="text-muted hover:text-accent transition-colors">Beginner guide</a></li>
+            <li><a href="cash-stuffing-binder-planner.html" class="text-muted hover:text-accent transition-colors">Binder planner</a></li>
+            <li><a href="binder-label-studio.html" class="text-muted hover:text-accent transition-colors">Label maker</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Ledgr</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="about.html" class="text-muted hover:text-accent transition-colors">About</a></li>
+            <li><a href="budgeting-glossary.html" class="text-muted hover:text-accent transition-colors">Glossary</a></li>
+            <li><a href="sellers.html" class="text-muted hover:text-accent transition-colors">For TikTok sellers</a></li>
+            <li><a href="privacy-policy.html" class="text-muted hover:text-accent transition-colors">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-xs text-muted">© 2026 Ledgr. All calculations are estimates for educational purposes only, not financial advice.</p>
+    </div>
+  </footer>
 
 <script>
 (function () {
@@ -235,8 +264,8 @@
       const text = entry.querySelector('.label-text').value || 'Category';
       const style = entry.querySelector('.label-style').value;
       const tile = document.createElement('div');
-      tile.className = 'label-tile bg-ink-950 border border-ink-700 rounded-lg flex items-center justify-center px-3 py-4 text-center';
-      tile.innerHTML = `<span class="${FONT_CLASSES[style]} text-slate-100 text-lg break-words">${text}</span>`;
+      tile.className = 'label-tile bg-page border border-line rounded-lg flex items-center justify-center px-3 py-4 text-center';
+      tile.innerHTML = `<span class="${FONT_CLASSES[style]} text-ink text-lg break-words">${text}</span>`;
       grid.appendChild(tile);
     });
   }
@@ -245,13 +274,13 @@
     const row = document.createElement('div');
     row.className = 'label-entry flex flex-wrap sm:flex-nowrap items-center gap-2';
     row.innerHTML = `
-      <input type="text" value="${text}" placeholder="e.g. Groceries" class="label-text val-input flex-1 min-w-[140px] text-sm sm:text-base bg-ink-800 rounded-lg px-2.5 py-2 border border-transparent focus:border-gold-500/40" />
-      <select class="label-style val-input text-xs sm:text-sm bg-ink-800 rounded-lg px-2 py-2 border border-transparent focus:border-gold-500/40 cursor-pointer">
+      <input type="text" value="${text}" placeholder="e.g. Groceries" class="label-text val-input flex-1 min-w-[140px] text-sm sm:text-base bg-soft rounded-lg px-2.5 py-2 border border-transparent focus:border-accent/40" />
+      <select class="label-style val-input text-xs sm:text-sm bg-soft rounded-lg px-2 py-2 border border-transparent focus:border-accent/40 cursor-pointer">
         <option value="modern" ${style === 'modern' ? 'selected' : ''}>Modern</option>
         <option value="typewriter" ${style === 'typewriter' ? 'selected' : ''}>Typewriter</option>
         <option value="script" ${style === 'script' ? 'selected' : ''}>Script</option>
       </select>
-      <button class="remove-btn text-slate-500 hover:text-rose-400 transition-colors px-1" aria-label="Remove label">✕</button>
+      <button class="remove-btn text-muted hover:text-bad transition-colors px-1" aria-label="Remove label">✕</button>
     `;
 
     row.querySelector('.label-text').addEventListener('input', renderPreview);

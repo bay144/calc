@@ -9,7 +9,7 @@
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://www.ledgrcalc.com/cash-stuffing-binder-planner.html" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-<meta name="theme-color" content="#0A0E13" />
+<meta name="theme-color" content="#FAF8F3" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Ledgr" />
@@ -24,7 +24,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
 <script type="application/ld+json">
 {
@@ -112,8 +112,8 @@
       page-break-inside: avoid;
     }
 
-    .text-slate-100, .text-slate-200, .text-slate-300, .text-slate-400, .text-slate-500, .text-slate-600,
-    .text-gold-400, .text-gold-500, .sleeve-position, .sleeve-name {
+    .text-ink, .text-ink, .text-body, .text-muted, .text-muted, .text-muted,
+    .text-accent, .text-accent, .sleeve-position, .sleeve-name {
       color: #000000 !important;
     }
 
@@ -125,99 +125,129 @@
 </style>
 </head>
 
-<body class="min-h-screen font-sans text-slate-300 antialiased">
+<body class="min-h-screen font-sans text-body antialiased">
+  <header class="border-b border-line bg-card">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+      <a href="index.html" class="text-xl font-bold text-ink tracking-tight">Ledgr</a>
+      <nav aria-label="Main" class="flex flex-wrap gap-x-4 sm:gap-x-6 gap-y-1 text-sm">
+        <a href="budget.html" class="text-muted hover:text-accent transition-colors">Budget</a>
+        <a href="savings-calculator.html" class="text-muted hover:text-accent transition-colors">Save</a>
+        <a href="debt-snowball-avalanche-calculator.html" class="text-muted hover:text-accent transition-colors">Debt</a>
+        <a href="cash-stuffing-guide.html" class="text-accent font-semibold">Cash stuffing</a>
+        <a href="about.html" class="text-muted hover:text-accent transition-colors">About</a>
+      </nav>
+    </div>
+  </header>
 
   <div class="max-w-3xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
 
-    <header class="flex items-center justify-between mb-10 sm:mb-14">
-      <a href="index.html" class="flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
-        <span class="font-display italic font-medium text-xl text-slate-100 tracking-tight">Ledgr</span>
-      </a>
-      <a href="index.html" class="text-sm text-slate-400 hover:text-gold-400 transition-colors">← Back to calculator</a>
-    </header>
-
-    <!-- Google AdSense Slot A -->
-    <div class="w-full mb-10 sm:mb-14">
-      <div class="ad-slot" data-ad-slot="binder-slot-a-header-banner">
-        <span class="ad-label">Advertisement</span>
-      </div>
-    </div>
-
     <div class="max-w-2xl mx-auto text-center mb-10 sm:mb-14">
-      <p class="text-xs font-semibold tracking-widest text-gold-500 uppercase mb-3">Free Tool</p>
-      <h1 class="text-2xl sm:text-3xl font-medium text-slate-100 tracking-tight mb-4">Cash Stuffing Binder Planner</h1>
-      <p class="text-sm sm:text-base text-slate-400">
+      <h1 class="text-2xl sm:text-3xl font-medium text-ink tracking-tight mb-4">Cash Stuffing Binder Planner</h1>
+      <p class="text-sm sm:text-base text-muted">
         Arrange your envelope categories in the order you want them before you set up the physical system — bills first, sinking funds at the back, or however fits the way you actually spend.
       </p>
     </div>
 
     <!-- PLANNER -->
-    <main class="bg-ink-900 border border-ink-700 rounded-2xl p-6 sm:p-7 mb-10 sm:mb-14">
+    <main class="bg-card border border-line rounded-2xl p-6 sm:p-7 mb-10 sm:mb-14">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-        <p class="text-xs font-semibold tracking-widest text-gold-500 uppercase">Your Binder Order</p>
+        <p class="text-sm font-semibold text-accent">Your Binder Order</p>
         <div class="flex gap-2 no-print">
-          <button id="btn-reset-order" class="text-xs font-medium text-slate-300 hover:text-white transition-colors px-3 py-1.5 bg-ink-800 rounded-md border border-ink-700 hover:border-slate-500">Reset to Suggested Order</button>
-          <button id="btn-print" class="text-xs font-medium text-slate-300 hover:text-white transition-colors px-3 py-1.5 bg-ink-800 rounded-md border border-ink-700 hover:border-slate-500">Export / Print</button>
-          <button id="btn-add-sleeve" class="text-xs font-medium text-gold-400 hover:text-gold-300 transition-colors px-3 py-1.5 bg-ink-800 rounded-md border border-ink-700 hover:border-gold-500/50">+ Add Sleeve</button>
+          <button id="btn-reset-order" class="text-xs font-medium text-body hover:text-ink transition-colors px-3 py-1.5 bg-soft rounded-md border border-line hover:border-muted">Reset to Suggested Order</button>
+          <button id="btn-print" class="text-xs font-medium text-body hover:text-ink transition-colors px-3 py-1.5 bg-soft rounded-md border border-line hover:border-muted">Export / Print</button>
+          <button id="btn-add-sleeve" class="text-xs font-medium text-accent hover:text-accent-dark transition-colors px-3 py-1.5 bg-soft rounded-md border border-line hover:border-accent/50">+ Add Sleeve</button>
         </div>
       </div>
 
       <div id="sleeve-list" class="space-y-2">
         <!-- Populated by JavaScript -->
       </div>
-      <p class="text-xs text-slate-500 mt-4">Your layout is saved automatically in this browser, so it's here next time you come back.</p>
+      <p class="text-xs text-muted mt-4">Your layout is saved automatically in this browser, so it's here next time you come back.</p>
     </main>
-
-    <!-- Google AdSense Slot B -->
-    <div class="w-full max-w-3xl mx-auto mb-10 sm:mb-14">
-      <div class="ad-slot" data-ad-slot="binder-slot-b-mid-page">
-        <span class="ad-label">Advertisement</span>
-      </div>
-    </div>
 
     <!-- SEO / educational content -->
     <div class="max-w-2xl mx-auto seo-copy">
-      <h2 class="text-lg sm:text-xl font-semibold text-slate-100 tracking-tight mb-4">Why Envelope Order Matters</h2>
-      <p class="text-slate-300 mb-8">
-        A binder full of good intentions still fails if the categories you need most are buried in the back. Putting fixed bills and top-priority <a href="budgeting-glossary.html#needs-vs-wants" class="text-gold-400 hover:text-gold-300 underline underline-offset-2">Needs</a> up front means the money you truly can't skip gets stuffed first, every payday, without having to dig. <a href="budgeting-glossary.html#sinking-fund" class="text-gold-400 hover:text-gold-300 underline underline-offset-2">Sinking funds</a> and long-term savings usually work fine near the back, since you're topping those up rather than pulling from them constantly.
+      <h2 class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-4">Why Envelope Order Matters</h2>
+      <p class="text-body mb-8">
+        A binder full of good intentions still fails if the categories you need most are buried in the back. Putting fixed bills and top-priority <a href="budgeting-glossary.html#needs-vs-wants" class="text-accent hover:text-accent-dark underline underline-offset-2">Needs</a> up front means the money you truly can't skip gets stuffed first, every payday, without having to dig. <a href="budgeting-glossary.html#sinking-fund" class="text-accent hover:text-accent-dark underline underline-offset-2">Sinking funds</a> and long-term savings usually work fine near the back, since you're topping those up rather than pulling from them constantly.
       </p>
 
-      <h2 class="text-lg sm:text-xl font-semibold text-slate-100 tracking-tight mb-4">A Suggested Starting Order</h2>
-      <p class="text-slate-300 mb-6">
-        Hit "Reset to Suggested Order" above for a sensible default: rent or mortgage first, then core Needs like groceries and utilities, then variable Wants, then sinking funds and savings at the back. It's just a starting point — rename, reorder, add, or remove sleeves until it matches how you actually spend. New to the method itself? Start with the <a href="cash-stuffing-guide.html" class="text-gold-400 hover:text-gold-300 underline underline-offset-2">Cash Stuffing 101 guide</a>, or plan your category amounts first in the <a href="budget.html" class="text-gold-400 hover:text-gold-300 underline underline-offset-2">Zero-Based Budget Planner</a>.
+      <h2 class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-4">A Suggested Starting Order</h2>
+      <p class="text-body mb-6">
+        Hit "Reset to Suggested Order" above for a sensible default: rent or mortgage first, then core Needs like groceries and utilities, then variable Wants, then sinking funds and savings at the back. It's just a starting point — rename, reorder, add, or remove sleeves until it matches how you actually spend. New to the method itself? Start with the <a href="cash-stuffing-guide.html" class="text-accent hover:text-accent-dark underline underline-offset-2">Cash Stuffing 101 guide</a>, or plan your category amounts first in the <a href="budget.html" class="text-accent hover:text-accent-dark underline underline-offset-2">Zero-Based Budget Planner</a>.
       </p>
     </div>
 
-    <!-- Google AdSense Slot C -->
-    <div class="w-full max-w-3xl mx-auto mt-4 mb-10 sm:mb-14">
-      <div class="ad-slot" data-ad-slot="binder-slot-c-page-bottom">
-        <span class="ad-label">Advertisement</span>
-      </div>
-    </div>
+    <section class="seo-copy max-w-3xl mx-auto mt-10">
 
-    <footer class="text-center mt-10">
-      <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
-        <a href="index.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Calculator</a>
-        <a href="budget.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Budget Planner</a>
-        <a href="sinking-fund-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Sinking Fund Calculator</a>
-        <a href="emergency-fund-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Emergency Fund Calculator</a>
-        <a href="debt-snowball-avalanche-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Debt Payoff Calculator</a>
-        <a href="cash-stuffing-guide.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Cash Stuffing Guide</a>
-        <a href="about.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">About</a>
-        <a href="tiktok-shop-profit-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">TikTok Shop Profit Calculator</a>
-        <a href="inventory-cash-flow-tracker.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Inventory & Cash Flow Tracker</a>
-        <a href="privacy-policy.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Privacy Policy</a>
-        <a href="sneaky-expense-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Sneaky Expense Calculator</a>
-        <a href="budgeting-glossary.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Glossary</a>
-        <a href="savings-challenge-tracker.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Savings Challenge Tracker</a>
-        <a href="binder-label-studio.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Label Studio</a>
-        <a href="rent-vs-buy-calculator.html" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-slate-400 bg-ink-900 border border-ink-700 rounded-full hover:text-gold-400 hover:border-gold-500/40 transition-colors">Rent vs. Buy Calculator</a>
+      <h2 class="text-lg sm:text-xl font-semibold text-ink tracking-tight mb-4">Example: a six-envelope binder for one paycheck</h2>
+      <div class="overflow-x-auto mb-5">
+        <table class="w-full text-sm">
+          <thead><tr class="border-b border-line-strong"><th scope="col" class="py-2 pr-4 font-semibold text-ink text-left">Position</th><th scope="col" class="py-2 pr-4 font-semibold text-ink text-right">Envelope</th><th scope="col" class="py-2 pr-4 font-semibold text-ink text-right">Per paycheck</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">1</td><td class="py-2 pr-4 text-body text-right font-tnum">Groceries</td><td class="py-2 pr-4 text-body text-right font-tnum">$200</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">2</td><td class="py-2 pr-4 text-body text-right font-tnum">Gas</td><td class="py-2 pr-4 text-body text-right font-tnum">$75</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">3</td><td class="py-2 pr-4 text-body text-right font-tnum">Dining out</td><td class="py-2 pr-4 text-body text-right font-tnum">$60</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">4</td><td class="py-2 pr-4 text-body text-right font-tnum">Fun money</td><td class="py-2 pr-4 text-body text-right font-tnum">$40</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">5</td><td class="py-2 pr-4 text-body text-right font-tnum">Car insurance ($720 due in 12 paychecks)</td><td class="py-2 pr-4 text-body text-right font-tnum">$60</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left">6</td><td class="py-2 pr-4 text-body text-right font-tnum">Christmas ($600 in 12 paychecks)</td><td class="py-2 pr-4 text-body text-right font-tnum">$50</td></tr>
+            <tr class="border-b border-line"><td class="py-2 pr-4 text-body text-left"></td><td class="py-2 pr-4 text-body text-right font-tnum">Total</td><td class="py-2 pr-4 text-body text-right font-tnum">$485</td></tr>
+          </tbody>
+        </table>
       </div>
-      <p class="text-xs text-slate-600">© 2026 Ledgr. All calculations are estimates for educational purposes only.</p>
-    </footer>
+      <p class="text-body mb-5">The four envelopes you open every week sit in front. The two sinking funds sit at the back because money only goes into them until the bill is due. If you find yourself flipping past an envelope to reach one behind it, swap them.</p>
+      <p class="text-body mb-5">To work out a sinking fund amount, divide the total by the number of paychecks left. The <a href="sinking-fund-calculator.html" class="text-accent hover:text-accent-dark underline underline-offset-2">sinking fund calculator</a> does this by month.</p>
 
+    </section>
+    <a href="binder-label-studio.html" class="block max-w-3xl mx-auto mt-10 mb-4 rounded-2xl border border-line bg-card p-6 hover:border-accent transition-colors">
+      <span class="block text-sm text-muted mb-1">Next step</span>
+      <span class="block text-lg font-semibold text-accent">Make your labels &rarr;</span>
+      <span class="block text-sm text-body mt-1">Type your envelope names and print them.</span>
+    </a>
   </div>
+
+  <footer class="border-t border-line bg-card mt-8">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-10">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 mb-8">
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Budget and debt</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="budget.html" class="text-muted hover:text-accent transition-colors">Budget planner</a></li>
+            <li><a href="sneaky-expense-calculator.html" class="text-muted hover:text-accent transition-colors">Sneaky expenses</a></li>
+            <li><a href="debt-snowball-avalanche-calculator.html" class="text-muted hover:text-accent transition-colors">Debt payoff</a></li>
+            <li><a href="rent-vs-buy-calculator.html" class="text-muted hover:text-accent transition-colors">Rent vs. buy</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Save</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="savings-calculator.html" class="text-muted hover:text-accent transition-colors">Savings goal</a></li>
+            <li><a href="sinking-fund-calculator.html" class="text-muted hover:text-accent transition-colors">Sinking funds</a></li>
+            <li><a href="emergency-fund-calculator.html" class="text-muted hover:text-accent transition-colors">Emergency fund</a></li>
+            <li><a href="savings-challenge-tracker.html" class="text-muted hover:text-accent transition-colors">Savings challenges</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Cash stuffing</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="cash-stuffing-guide.html" class="text-muted hover:text-accent transition-colors">Beginner guide</a></li>
+            <li><a href="cash-stuffing-binder-planner.html" class="text-muted hover:text-accent transition-colors">Binder planner</a></li>
+            <li><a href="binder-label-studio.html" class="text-muted hover:text-accent transition-colors">Label maker</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Ledgr</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="about.html" class="text-muted hover:text-accent transition-colors">About</a></li>
+            <li><a href="budgeting-glossary.html" class="text-muted hover:text-accent transition-colors">Glossary</a></li>
+            <li><a href="sellers.html" class="text-muted hover:text-accent transition-colors">For TikTok sellers</a></li>
+            <li><a href="privacy-policy.html" class="text-muted hover:text-accent transition-colors">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-xs text-muted">© 2026 Ledgr. All calculations are estimates for educational purposes only, not financial advice.</p>
+    </div>
+  </footer>
 
 <script>
 (function () {
@@ -259,14 +289,14 @@
 
   function addSleeve(name = '') {
     const row = document.createElement('div');
-    row.className = 'sleeve-row flex items-center gap-3 bg-ink-800 border border-ink-700 rounded-xl px-4 py-3';
+    row.className = 'sleeve-row flex items-center gap-3 bg-soft border border-line rounded-xl px-4 py-3';
     row.innerHTML = `
-      <span class="sleeve-position font-mono text-sm text-gold-400 w-5 shrink-0 text-center">1</span>
-      <input type="text" value="${name}" placeholder="e.g. Groceries" class="sleeve-name flex-1 bg-transparent text-sm sm:text-base text-slate-200 outline-none min-w-0" />
+      <span class="sleeve-position font-mono text-sm text-accent w-5 shrink-0 text-center">1</span>
+      <input type="text" value="${name}" placeholder="e.g. Groceries" class="sleeve-name flex-1 bg-transparent text-sm sm:text-base text-ink outline-none min-w-0" />
       <div class="flex items-center gap-1 shrink-0 no-print">
-        <button class="reorder-btn move-up text-slate-500 hover:text-gold-400 disabled:opacity-20 disabled:pointer-events-none transition-colors px-1" aria-label="Move up">↑</button>
-        <button class="reorder-btn move-down text-slate-500 hover:text-gold-400 disabled:opacity-20 disabled:pointer-events-none transition-colors px-1" aria-label="Move down">↓</button>
-        <button class="remove-btn text-slate-500 hover:text-rose-400 transition-colors px-1" aria-label="Remove sleeve">✕</button>
+        <button class="reorder-btn move-up text-muted hover:text-accent disabled:opacity-20 disabled:pointer-events-none transition-colors px-1" aria-label="Move up">↑</button>
+        <button class="reorder-btn move-down text-muted hover:text-accent disabled:opacity-20 disabled:pointer-events-none transition-colors px-1" aria-label="Move down">↓</button>
+        <button class="remove-btn text-muted hover:text-bad transition-colors px-1" aria-label="Remove sleeve">✕</button>
       </div>
     `;
 
