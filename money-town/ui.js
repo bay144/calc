@@ -44,15 +44,15 @@ function payUp(){mode='bills';const l=[['Rent',-RENT]];if(!s.been.includes('stor
 
 const TIPS={Takeout:['Skipping groceries cost you the most.','Find your sneaky expenses','sneaky-expense-calculator.html'],'Late fees':['Late fees cost you the most.','Plan your bills','budget.html'],'Car trouble':['Car trouble cost you the most.','Save up for big bills','sinking-fund-calculator.html']};
 function end(why){mode='end';const won=why==='won',best=+store('best')||0,rec=won&&s.cash>best;if(rec)store('best',s.cash);const n=!won?0:s.cash>=450?3:s.cash>=200?2:1,w=Object.entries(s.lost).sort((a,b)=>b[1]-a[1])[0],t=w[1]?TIPS[w[0]]:null;tune(won?[520,660,780,1040]:[330,260,190]);
- card(`<div class="stars" role="img" aria-label="${n} of 3 stars">${[0,1,2].map(i=>`<svg viewBox="-24 -24 48 48">${pa('M0 -21L6 -7L21 -6L9 4L13 19L0 11L-13 19L-9 4L-21 -6L-6 -7Z',i<n?'#f0b03c':'#e5dcc4')}</svg>`).join('')}</div><h2>${won?(rec&&best?'New best!':'You made it!'):why==='broke'?'Broke!':'Burned out!'}</h2><div class="score">${cash(s.cash)}</div>${won?`<p class="best">Best ${cash(Math.max(best,s.cash))}</p>`:why==='tired'?'<p>Next time, fly a kite.</p>':`<p>You got to ${NAMES[s.season].toLowerCase()}.</p>`}<button class="go">Play again</button>${t?`<p>${t[0]} <a href="https://www.ledgrcalc.com/${t[2]}" target="_blank" rel="noopener">${t[1]}</a></p>`:''}`);
+ card(`<div class="stars" role="img" aria-label="${n} of 3 stars">${[0,1,2].map(i=>`<svg viewBox="-24 -24 48 48">${pa('M0 -21L6 -7L21 -6L9 4L13 19L0 11L-13 19L-9 4L-21 -6L-6 -7Z',i<n?'#f0b03c':'#e5dcc4')}</svg>`).join('')}</div><h2>${won?(rec&&best?'New best!':'You made it!'):why==='broke'?'Broke!':'Burned out!'}</h2><div class="score">${cash(s.cash)}</div>${won?`<p class="best">Best ${cash(Math.max(best,s.cash))}</p>`:why==='tired'?'<p>Next time, fly a kite.</p>':`<p>You got to ${NAMES[s.season].toLowerCase()}.</p>`}<button class="go">Play again</button>${t?`<p>${t[0]} <a href="/${t[2]}">${t[1]}</a></p>`:''}`);
  $('over').querySelector('.go').onclick=play}
-function play(){s=fresh();at='home';scatter();mode='town';hud();card('');town();snd(660);const t=document.createElement('div');t.id='toast';t.textContent='Pick 3 stops, then pay rent';$('stage').append(t);setTimeout(()=>t.remove(),3500)}
+function play(){document.querySelector('.mt').scrollIntoView({block:'nearest'});s=fresh();at='home';scatter();mode='town';hud();card('');town();snd(660);const t=document.createElement('div');t.id='toast';t.textContent='Pick 3 stops, then pay rent';$('stage').append(t);setTimeout(()=>t.remove(),3500)}
 
 const pick=e=>{const g=e.target.closest('.spot');if(g)goTo(g.dataset.p)};$('town').addEventListener('click',pick);
-addEventListener('keydown',e=>{if(mode!=='town')return;const g=document.activeElement?.closest?.('.spot');if((e.key==='Enter'||e.key===' ')&&g){e.preventDefault();return goTo(g.dataset.p)}if(/^(Arrow|[wasd]$)/.test(e.key)){e.preventDefault();held[e.key]=1;drive()}});
+addEventListener('keydown',e=>{if(mode!=='town'||$('stage').getBoundingClientRect().bottom<200)return;const g=document.activeElement?.closest?.('.spot');if((e.key==='Enter'||e.key===' ')&&g){e.preventDefault();return goTo(g.dataset.p)}if(/^(Arrow|[wasd]$)/.test(e.key)){e.preventDefault();held[e.key]=1;drive()}});
 addEventListener('keyup',e=>delete held[e.key]);addEventListener('blur',()=>held={});
 $('mute').onclick=()=>{sound=!sound;store('sound',sound?'on':'off');hud();snd(600)};
 new ResizeObserver(()=>{if(mode!=='game'){walking++;town()}}).observe($('stage'));
-s=fresh();hud();town();card('<h1>Money Town</h1><p>Pay the rent. Don\'t go broke.</p><button class="go">Play</button>',0);$('over').querySelector('.go').onclick=play;
+s=fresh();hud();town();card('<h2 class="title">Money Town</h2><p>Pay the rent. Don\'t go broke.</p><button class="go">Play</button>',0);$('over').querySelector('.go').onclick=play;
 window.moneyTown={get state(){return{mode,...s,T:running?.T}}};
 }

@@ -1,13 +1,125 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Money Town</title>
-<meta name="claude:search" content="Money Town, a two minute arcade game about money. You walk a small illustrated town and play a quick mini game in each building: serve coffee, grab groceries, catch coins, stamp bills, fix a tire, fly a kite. Pay rent every season and try not to go broke. Similar to WarioWare or a minigame collection.">
-<meta name="description" content="A free two minute money game. Serve coffee, grab groceries, catch coins and try to pay the rent.">
-<meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800;900&display=swap">
-<link rel="stylesheet" href="town.css">
-</head><body>
-<div id="hud"><div id="season"></div><div id="cash" aria-live="polite"></div><div id="hearts"></div><button id="mute" aria-label="Sound"></button></div>
-<div id="stage"><div id="town"></div><div id="game" hidden></div><div id="over"></div></div>
-<script src="draw.js"></script><script src="games.js"></script><script src="ui.js"></script>
-</body></html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LW9NNXTGK7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-LW9NNXTGK7');
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Money Town: A Free 2 Minute Money Game | Ledgr</title>
+<meta name="description" content="Serve coffee, grab groceries, dodge impulse buys and try to make rent. A free 2 minute money game you play in your browser, no signup." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://www.ledgrcalc.com/money-town/" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ledgr" />
+<meta property="og:title" content="Money Town: A Free 2 Minute Money Game | Ledgr" />
+<meta property="og:description" content="Serve coffee, grab groceries, dodge impulse buys and try to make rent. A free 2 minute money game you play in your browser, no signup." />
+<meta property="og:url" content="https://www.ledgrcalc.com/money-town/" />
+<meta property="og:image" content="https://www.ledgrcalc.com/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#FAF8F3" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/dist/output.css" />
+<link rel="stylesheet" href="/money-town/town.css" />
+<!-- No ads on this page on purpose: people tap fast here and could hit one by accident. -->
+</head>
+
+<body class="min-h-screen font-sans text-body antialiased">
+  <header class="border-b border-line bg-card">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+      <a href="/" class="text-xl font-bold text-ink tracking-tight">Ledgr</a>
+      <nav aria-label="Main" class="flex flex-wrap gap-x-3 sm:gap-x-6 gap-y-1 text-sm">
+        <a href="/budget.html" class="text-muted hover:text-accent transition-colors">Budget</a>
+        <a href="/savings-calculator.html" class="text-muted hover:text-accent transition-colors">Save</a>
+        <a href="/debt-snowball-avalanche-calculator.html" class="text-muted hover:text-accent transition-colors">Debt</a>
+        <a href="/cash-stuffing-guide.html" class="text-muted hover:text-accent transition-colors">Cash stuffing</a>
+        <a href="/cost-of-living/" class="text-muted hover:text-accent transition-colors">Cities</a>
+        <a href="/about.html" class="text-muted hover:text-accent transition-colors">About</a>
+      </nav>
+    </div>
+  </header>
+  <section class="mt" aria-label="Money Town game">
+    <div id="hud"><div id="season"></div><div id="cash" aria-live="polite"></div><div id="hearts"></div><button id="mute" aria-label="Sound"></button></div>
+    <div id="stage"><div id="town"></div><div id="game" hidden></div><div id="over"></div></div>
+  </section>
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
+    <main>
+      <div class="max-w-2xl mb-10">
+        <h1 class="text-3xl sm:text-4xl font-semibold text-ink tracking-tight mb-4">Money Town, a 2 minute money game</h1>
+        <p class="text-lg text-body">Pick three stops each season, play a quick game at each one, then pay the rent. Make it through winter without running out of money or hearts.</p>
+      </div>
+      <section class="max-w-3xl">
+        <h2 class="text-xl font-semibold text-ink tracking-tight mb-5">How to play</h2>
+        <p class="text-body leading-relaxed mb-6">Click or tap a building to walk there, or use the arrow keys. The bubble above a building shows what you can earn, or what skipping it will cost you. Pick up coins on the street as you go. Work is where most of your money comes from, the park gives you hearts, and a fixed car stays fixed for two seasons. The prices in the game are made up, but the habits are real.</p>
+        <h2 class="text-xl font-semibold text-ink tracking-tight mb-5">What the game can teach you about real money</h2>
+        <h3 class="font-semibold text-ink mb-1">Work comes first, but it is not everything</h3>
+        <p class="text-body leading-relaxed mb-6">The coffee shop pays the most, so it is tempting to go there and stop thinking. Then you run out of hearts. Real life works the same way. A budget with no room for fun is a budget you quit, so give fun its own small amount on purpose. A walk in the park counts, and it is free. Give fun a line in the <a href="/budget.html" class="text-accent hover:text-accent-dark underline underline-offset-2">budget planner</a>.</p>
+        <h3 class="font-semibold text-ink mb-1">Shop with a list</h3>
+        <p class="text-body leading-relaxed mb-6">In the grocery game, the shoes and the TV roll by right next to the milk. Grab one and you still have no milk. A list helps because you already decided what you need before you saw everything else. The second trick is waiting. The same bread comes around again at a lower price if you do not panic. See what small extras add up to with the <a href="/sneaky-expense-calculator.html" class="text-accent hover:text-accent-dark underline underline-offset-2">sneaky expenses calculator</a>.</p>
+        <h3 class="font-semibold text-ink mb-1">Move your savings before you spend</h3>
+        <p class="text-body leading-relaxed mb-6">The piggy bank has to catch coins while sale bags fall around it. That is what a checking account feels like after payday. If you move money to savings the day you get paid, there is less sitting around to spend. Even $10 a paycheck builds the habit. Pick a goal in the <a href="/savings-calculator.html" class="text-accent hover:text-accent-dark underline underline-offset-2">savings calculator</a>.</p>
+        <h3 class="font-semibold text-ink mb-1">Late fees are money for nothing</h3>
+        <p class="text-body leading-relaxed mb-6">Miss a bill in the game and you lose cash without getting anything back. Late fees at home are the same. Write down each bill and the day it is due, then line them up with your paydays. If two big ones land in the same week, you can call and ask the company to move the due date. Many will. Plan one paycheck at a time in the <a href="/budget.html" class="text-accent hover:text-accent-dark underline underline-offset-2">budget planner</a>.</p>
+        <h3 class="font-semibold text-ink mb-1">Fix the car before it breaks</h3>
+        <p class="text-body leading-relaxed mb-6">Skip the car lot for too long and a much bigger bill shows up. Tires, brakes and oil changes feel like surprises, but every car needs them sooner or later. Put a little aside each month and the repair is already paid for. If tires will cost $480 a year from now, that is $40 a month. Split up any big bill with the <a href="/sinking-fund-calculator.html" class="text-accent hover:text-accent-dark underline underline-offset-2">sinking fund calculator</a>.</p>
+        <h3 class="font-semibold text-ink mb-1">Keep a cushion</h3>
+        <p class="text-body leading-relaxed mb-6">If you went broke in the game, it was probably one bad season with nothing saved. You do not need a huge emergency fund to be better off. Start with enough to cover one annoying surprise, then build toward a full month of bills. Find your number with the <a href="/emergency-fund-calculator.html" class="text-accent hover:text-accent-dark underline underline-offset-2">emergency fund calculator</a>.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="border-t border-line bg-card mt-8">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-10">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 mb-8">
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Budget and debt</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/budget.html" class="text-muted hover:text-accent transition-colors">Budget planner</a></li>
+            <li><a href="/sneaky-expense-calculator.html" class="text-muted hover:text-accent transition-colors">Sneaky expenses</a></li>
+            <li><a href="/debt-snowball-avalanche-calculator.html" class="text-muted hover:text-accent transition-colors">Debt payoff</a></li>
+            <li><a href="/rent-vs-buy-calculator.html" class="text-muted hover:text-accent transition-colors">Rent vs. buy</a></li>
+            <li><a href="/cost-of-living/" class="text-muted hover:text-accent transition-colors">Cost of living by city</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Save</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/savings-calculator.html" class="text-muted hover:text-accent transition-colors">Savings goal</a></li>
+            <li><a href="/sinking-fund-calculator.html" class="text-muted hover:text-accent transition-colors">Sinking funds</a></li>
+            <li><a href="/emergency-fund-calculator.html" class="text-muted hover:text-accent transition-colors">Emergency fund</a></li>
+            <li><a href="/savings-challenge-tracker.html" class="text-muted hover:text-accent transition-colors">Savings challenges</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Cash stuffing</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/cash-stuffing-guide.html" class="text-muted hover:text-accent transition-colors">Beginner guide</a></li>
+            <li><a href="/cash-stuffing-binder-planner.html" class="text-muted hover:text-accent transition-colors">Binder planner</a></li>
+            <li><a href="/binder-label-studio.html" class="text-muted hover:text-accent transition-colors">Label maker</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-3">Ledgr</p>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/about.html" class="text-muted hover:text-accent transition-colors">About</a></li>
+            <li><a href="/budgeting-glossary.html" class="text-muted hover:text-accent transition-colors">Glossary</a></li>
+            <li><a href="/sellers.html" class="text-muted hover:text-accent transition-colors">For TikTok sellers</a></li>
+            <li><a href="/privacy-policy.html" class="text-muted hover:text-accent transition-colors">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-xs text-muted">© 2026 Ledgr. All calculations are estimates for educational purposes only, not financial advice.</p>
+    </div>
+  </footer>
+  <script src="/money-town/draw.js"></script><script src="/money-town/games.js"></script><script src="/money-town/ui.js"></script>
+</body>
+</html>

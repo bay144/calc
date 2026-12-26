@@ -119,4 +119,10 @@
   <url><loc>https://www.ledgrcalc.com/cost-of-living/st-louis.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://www.ledgrcalc.com/cost-of-living/detroit.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://www.ledgrcalc.com/cost-of-living/baltimore.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url>
+    <loc>https://www.ledgrcalc.com/money-town/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
