@@ -1,19 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Money Town</title>
-<meta name="claude:search" content="Money Town, a small browser game about getting through one year on a paycheck. You pick a city and a job, walk an illustrated town, choose rent, food and a car, handle surprise bills and try not to go broke. A budgeting life simulator, a bit like The Game of Life.">
-<meta name="description" content="A free money game. Pick a city and a job, walk around town, and try to make it through the year without going broke.">
+<meta name="claude:search" content="Money Town, a two minute arcade game about money. You walk a small illustrated town and play a quick mini game in each building: serve coffee, grab groceries, catch coins, stamp bills, fix a tire, fly a kite. Pay rent every season and try not to go broke. Similar to WarioWare or a minigame collection.">
+<meta name="description" content="A free two minute money game. Serve coffee, grab groceries, catch coins and try to pay the rent.">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="town.css">
 </head><body>
-<header><b>Money Town</b><span id="where"></span><button id="restart" class="plain" hidden>Start over</button></header>
-<div id="hud" hidden></div>
-<main>
- <div id="town"></div>
- <aside id="panel" tabindex="-1" aria-live="polite"></aside>
-</main>
-<div id="cover"></div>
-<script src="../cost-of-living/cities.js"></script><script src="../cost-of-living/calc.js"></script><script src="../cost-of-living/scenes.js"></script>
-<script src="engine.js"></script><script src="draw.js"></script><script src="ui.js"></script>
+<div id="hud"><div id="season"></div><div id="cash" aria-live="polite"></div><div id="hearts"></div><button id="mute" aria-label="Sound"></button></div>
+<div id="stage"><div id="town"></div><div id="game" hidden></div><div id="over"></div></div>
+<script src="draw.js"></script><script src="games.js"></script><script src="ui.js"></script>
 </body></html>
